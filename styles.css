@@ -301,6 +301,7 @@ body {
 .card-yunmu { background: linear-gradient(160deg, #4dd0e1, #00838f); }
 .card-zhengti { background: linear-gradient(160deg, #81c784, #2e7d32); }
 .card-game { background: linear-gradient(160deg, #ba68c8, #6a1b9a); }
+.card-ach { background: linear-gradient(160deg, #ffd54f, #f57c00); }
 
 .floating-creatures {
   position: relative;
@@ -626,6 +627,209 @@ body {
   padding: 12px 14px 16px;
   position: relative;
   z-index: 10;
+}
+
+/* ===== 关卡选择 ===== */
+.lvl-header { text-align: center; color: var(--white); margin-bottom: 18px; }
+.lvl-title { font-size: clamp(1.6rem, 6vw, 2.4rem); text-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+.lvl-tip { margin-top: 6px; opacity: 0.95; line-height: 1.5; }
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.level-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 14px 18px;
+  border: none;
+  border-radius: 22px;
+  cursor: pointer;
+  color: var(--white);
+  font-family: inherit;
+  background: linear-gradient(160deg, var(--lv-color), color-mix(in srgb, var(--lv-color) 60%, #000));
+  box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+  transition: transform .2s ease, box-shadow .2s ease;
+  overflow: hidden;
+}
+.level-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 0%, rgba(255,255,255,0.3), transparent 60%);
+  pointer-events: none;
+}
+.level-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 14px 30px rgba(0,0,0,0.3); }
+.level-card:active { transform: translateY(-2px) scale(0.99); }
+.lv-emoji { font-size: 3rem; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2)); }
+.lv-name { font-size: 1.4rem; text-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+.lv-desc { font-size: 0.9rem; opacity: 0.95; }
+.lv-wins {
+  margin-top: 6px;
+  background: rgba(255,255,255,0.25);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+/* ===== 游戏舞台顶栏 ===== */
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.btn-quit {
+  background: rgba(255,255,255,0.18);
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.btn-quit:hover { background: rgba(255,255,255,0.3); }
+.game-title {
+  color: var(--white);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.2);
+}
+
+.gq-emoji.big { font-size: clamp(5.5rem, 22vw, 8rem); }
+.gq-hint {
+  color: var(--white);
+  background: rgba(0,0,0,0.2);
+  padding: 6px 16px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+/* ===== 乐乐唱歌动画 ===== */
+.game-lele.singing {
+  animation: leleBob 0.45s ease-in-out infinite, singMouth 0.25s ease-in-out infinite;
+}
+@keyframes singMouth {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.05, 0.97); }
+}
+
+/* ===== 成就 ===== */
+.ach-summary {
+  background: rgba(255,255,255,0.95);
+  border-radius: 24px;
+  padding: 18px 18px 22px;
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+}
+.ach-summary h3 {
+  color: var(--sea-deep);
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ach-summary h3 span {
+  background: var(--sea-light);
+  color: var(--white);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+.ach-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #e0e0e0;
+  background: #f7f7f7;
+  transition: transform .15s ease;
+}
+.ach-card:hover { transform: translateY(-2px); }
+.ach-card.unlocked {
+  border-color: var(--sun);
+  background: linear-gradient(135deg, #fff8e1, #fff);
+  box-shadow: 0 4px 12px rgba(255, 213, 79, 0.3);
+}
+.ach-card.locked { opacity: 0.6; }
+.ach-icon { font-size: 1.8rem; flex: 0 0 auto; }
+.ach-info { flex: 1; min-width: 0; }
+.ach-title { font-size: 0.95rem; color: var(--text-dark); font-weight: 700; }
+.ach-desc { font-size: 0.8rem; color: #666; }
+
+/* 成就独立页 */
+.ach-page {
+  background: rgba(255,255,255,0.95);
+  border-radius: 24px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow);
+  max-width: 800px;
+  margin: 0 auto;
+}
+.ach-page-title {
+  color: var(--sea-deep);
+  font-size: 1.8rem;
+  text-align: center;
+}
+.ach-page-sub {
+  text-align: center;
+  color: #555;
+  margin: 8px 0 18px;
+}
+.ach-page-sub b { color: var(--coral); }
+
+/* ===== Toast 通知 ===== */
+.toast-wrap {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #fff8e1, #fff);
+  border: 3px solid var(--sun);
+  border-radius: 16px;
+  padding: 12px 18px;
+  box-shadow: 0 8px 22px rgba(255, 193, 7, 0.4);
+  min-width: 240px;
+  max-width: 320px;
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity .4s ease, transform .4s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: auto;
+}
+.toast.show { opacity: 1; transform: translateX(0); }
+.toast-icon { font-size: 2.4rem; flex: 0 0 auto; }
+.toast-text { flex: 1; min-width: 0; }
+.toast-title { font-size: 0.8rem; color: #999; }
+.toast-name { font-size: 1.15rem; color: var(--coral); font-weight: 700; }
+.toast-desc { font-size: 0.85rem; color: #555; }
+
+@media (max-width: 480px) {
+  .toast-wrap { right: 8px; left: 8px; }
+  .toast { min-width: 0; max-width: none; }
 }
 
 /* ===== 响应式 ===== */

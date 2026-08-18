@@ -179,9 +179,15 @@
         </button>
         <button class="category-card card-game" data-cat="game">
           <span class="cat-emoji">🐬</span>
-          <span class="cat-name">拼音小游戏</span>
-          <span class="cat-desc">乐乐出题 · 一起赢星星</span>
+          <span class="cat-name">拼音闯关</span>
+          <span class="cat-desc">5 大关卡 · 赢星星 · 听乐乐唱歌</span>
           <span class="cat-go">开始玩 →</span>
+        </button>
+        <button class="category-card card-ach" data-cat="achievements">
+          <span class="cat-emoji">🏅</span>
+          <span class="cat-name">我的成就</span>
+          <span class="cat-desc">徽章墙 · 收集 16 枚</span>
+          <span class="cat-go">查看 →</span>
         </button>
       </div>
 
@@ -215,21 +221,51 @@
 
     <!-- 游戏页 -->
     <section class="view game-view" id="gameView" hidden>
-      <div class="game-lele-row">
-        <svg class="game-lele" viewBox="0 0 220 260" width="100" height="118" aria-label="乐乐">
-          <use href="#lele-svg" xlink:href="#lele-svg" />
-        </svg>
-        <div class="game-lele-bubble" id="gameLeleBubble">
-          选一个拼音吧，加油！🌟
+      <!-- 关卡选择 -->
+      <div id="levelSelect">
+        <div class="lvl-header">
+          <h2 class="lvl-title">🎮 拼音闯关</h2>
+          <p class="lvl-tip">选一个关卡开始挑战！每答对 3 题，乐乐就会给你唱一首世界名曲 🎵</p>
+        </div>
+        <div class="level-grid" id="levelCards"></div>
+
+        <div class="ach-summary">
+          <h3>🏅 我的成就 <span id="achievementsCount">0 / 0</span></h3>
+          <div class="ach-grid" id="achievementsGrid"></div>
         </div>
       </div>
-      <div class="game-hud">
-        <div class="hud-item">⭐ <span id="gameScore">0</span></div>
-        <div class="hud-item">第 <span id="gameRound">1</span> 关</div>
+
+      <!-- 答题舞台 -->
+      <div id="gameStage" hidden>
+        <div class="game-topbar">
+          <button class="btn btn-quit" id="quitBtn">← 关卡选择</button>
+          <div class="game-title" id="gameLevelTitle">🎮 关卡</div>
+        </div>
+        <div class="game-lele-row">
+          <svg class="game-lele" viewBox="0 0 220 260" width="100" height="118" aria-label="乐乐">
+            <use href="#lele-svg" xlink:href="#lele-svg" />
+          </svg>
+          <div class="game-lele-bubble" id="gameLeleBubble">
+            选一个拼音吧，加油！🌟
+          </div>
+        </div>
+        <div class="game-hud">
+          <div class="hud-item">⭐ <span id="gameScore">0</span></div>
+          <div class="hud-item">第 <span id="gameRound">1</span> 关</div>
+        </div>
+        <div class="game-question" id="gameQuestion"></div>
+        <div class="game-options" id="gameOptions"></div>
+        <div class="game-feedback" id="gameFeedback"></div>
       </div>
-      <div class="game-question" id="gameQuestion"></div>
-      <div class="game-options" id="gameOptions"></div>
-      <div class="game-feedback" id="gameFeedback"></div>
+    </section>
+
+    <!-- 成就独立页 -->
+    <section class="view" id="achievementsView" hidden>
+      <div class="ach-page">
+        <h2 class="ach-page-title">🏅 我的成就</h2>
+        <p class="ach-page-sub">已解锁 <b id="achPageCount">0</b> / <b id="achPageTotal">0</b></p>
+        <div class="ach-grid" id="achPageGrid"></div>
+      </div>
     </section>
   </main>
 

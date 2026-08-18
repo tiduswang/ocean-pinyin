@@ -225,17 +225,52 @@ const CATEGORIES = {
   zhengti: { title: "整体认读礁", tip: "这些音节不用拼，直接读出来！一共 16 个。", data: ZHENGTI },
 };
 
-/* ---------- 语音播放 ---------- */
+/* ============================================================
+   语音播放（修复版）
+   - 优先选中文女声（更儿童友好）
+   - "读词"读汉字而非拼音
+   - 拼音朗读用"呼读音"+短促节奏
+   ============================================================ */
 const synth = window.speechSynthesis;
 let zhVoice = null;
+let voicesReady = false;
 
 function pickVoice() {
+  if (!synth) return;
   const voices = synth.getVoices();
-  zhVoice = voices.find(v => /zh|cmn|Chinese/i.test(v.lang)) || voices.find(v => /zh/i.test(v.name)) || null;
+  if (!voices.length) return;
+  voicesReady = true;
+
+  // 中文 voice 优先级（高→低）
+  const score = v => {
+    const lang = (v.lang || "").toLowerCase();
+    const name = (v.name || "").toLowerCase();
+    let s = 0;
+    if (lang === "zh-cn" || lang === "zh_CN".toLowerCase()) s += 100;
+    else if (lang.startsWith("zh")) s += 80;
+    else if (lang.includes("cmn")) s += 70;
+    if (/yaoyao|tingting|huihui|xiaoxiao|mei|female|女|yun/.test(name)) s += 30; // 偏女声
+    if (/google/.test(name)) s += 20;
+    if (/male|男|david|george/.test(name)) s -= 20;
+    if (lang && !/zh|cmn/.test(lang)) s -= 50;
+    return s;
+  };
+
+  let best = null;
+  let bestScore = -Infinity;
+  voices.forEach(v => {
+    const s = score(v);
+    if (s > bestScore) { best = v; bestScore = s; }
+  });
+  zhVoice = bestScore > 0 ? best : null;
 }
+
 if (synth) {
   pickVoice();
   synth.onvoiceschanged = pickVoice;
+  // 某些浏览器需要异步等待
+  setTimeout(pickVoice, 300);
+  setTimeout(pickVoice, 1000);
 }
 
 function speak(text, rate = 0.85) {
@@ -245,18 +280,19 @@ function speak(text, rate = 0.85) {
   u.lang = "zh-CN";
   if (zhVoice) u.voice = zhVoice;
   u.rate = rate;
-  u.pitch = 1.15;
+  u.pitch = 1.25; // 提高音调让童声感更强
+  u.volume = 1;
   synth.speak(u);
 }
 
-// 用 ASCII 方式读单个拼音字母（避免被合成器读成英文）
+// 拼音到中文读音的映射（避免被 TTS 当英文读）
 const PINYIN_READ = {
-  a: "啊", o: "喔", e: "鹅", i: "衣", u: "乌", ü: "淤",
+  a: "啊", o: "喔", e: "鹅", i: "衣", u: "乌", "ü": "淤",
   ai: "哎", ei: "欸", ui: "威", ao: "熬", ou: "欧", iu: "优",
   ie: "耶", üe: "约", er: "耳", an: "安", en: "恩", in: "音",
   un: "温", ün: "晕", ang: "昂", eng: "哼", ing: "英", ong: "东",
   b: "波", p: "坡", m: "摸", f: "佛", d: "得", t: "特", n: "讷",
-  l: "勒", g: "哥", k: "科", h: "喝", j: "机", q: "七", x: "西",
+  l: "勒", g: "哥", k: "科", h: "喝", j: "鸡", q: "七", x: "西",
   zh: "知", ch: "吃", sh: "诗", r: "日", z: "资", c: "次", s: "丝",
   y: "衣", w: "乌",
   zhi: "知", chi: "吃", shi: "诗", ri: "日", zi: "资", ci: "次",
@@ -264,8 +300,301 @@ const PINYIN_READ = {
   yuan: "冤", yin: "音", yun: "晕", ying: "鹰",
 };
 
+// 朗读单个拼音（带重复，便于小孩学）
 function speakPinyin(pinyin) {
-  speak(PINYIN_READ[pinyin] || pinyin, 0.7);
+  const txt = PINYIN_READ[pinyin] || pinyin;
+  if (!synth) return;
+  synth.cancel();
+  // 读两遍，第二遍放慢，强化记忆
+  const u1 = new SpeechSynthesisUtterance(txt);
+  u1.lang = "zh-CN";
+  if (zhVoice) u1.voice = zhVoice;
+  u1.rate = 0.75;
+  u1.pitch = 1.3;
+  const u2 = new SpeechSynthesisUtterance(txt);
+  u2.lang = "zh-CN";
+  if (zhVoice) u2.voice = zhVoice;
+  u2.rate = 0.6;
+  u2.pitch = 1.3;
+  synth.speak(u1);
+  synth.speak(u2);
+}
+
+// 朗读汉字词（修复：之前读的是拼音 "bào yú"，TTS会读错）
+function speakWord(word) {
+  speak(word, 0.8);
+}
+
+// 朗读例词 chip —— 只读汉字部分（去除拼音）
+function speakExample(text) {
+  // text 形如 "贝壳 bèi"，只保留汉字
+  const han = text.replace(/[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜǖ́ǘ́ǚ́ǜ́\s]+/g, "").trim();
+  speak(han || text, 0.85);
+}
+
+/* ============================================================
+   乐乐唱歌系统 — Web Audio API 合成世界名曲
+   ============================================================ */
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+// 音名 → 频率（4-5八度）
+const NOTE_FREQ = {
+  C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+  C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
+  G3: 196.00, A3: 220.00, B3: 246.94, F3: 174.61, E3: 164.81, D3: 146.83, C3: 130.81,
+  Rest: 0,
+};
+
+// 世界名曲库（每个音符 [音名, 节拍]）
+const SONGS = [
+  {
+    title: "小星星",
+    emoji: "⭐",
+    desc: "英国传统儿歌",
+    notes: [
+      ["C4",1],["C4",1],["G4",1],["G4",1],["A4",1],["A4",1],["G4",2],
+      ["F4",1],["F4",1],["E4",1],["E4",1],["D4",1],["D4",1],["C4",2],
+      ["G4",1],["G4",1],["F4",1],["F4",1],["E4",1],["E4",1],["D4",2],
+      ["G4",1],["G4",1],["F4",1],["F4",1],["E4",1],["E4",1],["D4",2],
+      ["C4",1],["C4",1],["G4",1],["G4",1],["A4",1],["A4",1],["G4",2],
+      ["F4",1],["F4",1],["E4",1],["E4",1],["D4",1],["D4",1],["C4",2],
+    ],
+  },
+  {
+    title: "欢乐颂",
+    emoji: "🎼",
+    desc: "贝多芬 第九交响曲",
+    notes: [
+      ["E4",1],["E4",1],["F4",1],["G4",1],["G4",1],["F4",1],["E4",1],["D4",1],
+      ["C4",1],["C4",1],["D4",1],["E4",1],["E4",1.5],["D4",0.5],["D4",2],
+      ["E4",1],["E4",1],["F4",1],["G4",1],["G4",1],["F4",1],["E4",1],["D4",1],
+      ["C4",1],["C4",1],["D4",1],["E4",1],["D4",1.5],["C4",0.5],["C4",2],
+    ],
+  },
+  {
+    title: "铃儿响叮当",
+    emoji: "🔔",
+    desc: "美国圣诞歌",
+    notes: [
+      ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],
+      ["E4",1],["G4",1],["C4",1.5],["D4",0.5],["E4",4],
+      ["F4",1],["F4",1],["F4",1],["F4",1],["F4",1],["E4",1],["E4",1],["E4",0.5],["E4",0.5],
+      ["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],
+    ],
+  },
+  {
+    title: "玛丽有只小羊羔",
+    emoji: "🐑",
+    desc: "美国传统儿歌",
+    notes: [
+      ["E4",1],["D4",1],["C4",1],["D4",1],["E4",1],["E4",1],["E4",2],
+      ["D4",1],["D4",1],["D4",2],["E4",1],["G4",1],["G4",2],
+      ["E4",1],["D4",1],["C4",1],["D4",1],["E4",1],["E4",1],["E4",1],["E4",1],
+      ["D4",1],["D4",1],["E4",1],["D4",1],["C4",4],
+    ],
+  },
+  {
+    title: "伦敦桥",
+    emoji: "🌉",
+    desc: "英国传统儿歌",
+    notes: [
+      ["G4",1],["A4",1],["G4",1],["F4",1],["E4",1],["F4",1],["G4",2],
+      ["D4",1],["E4",1],["F4",2],["E4",1],["F4",1],["G4",2],
+      ["G4",1],["A4",1],["G4",1],["F4",1],["E4",1],["F4",1],["G4",2],
+      ["D4",2],["G4",1],["E4",1],["C4",2],
+    ],
+  },
+  {
+    title: "生日快乐",
+    emoji: "🎂",
+    desc: "美国经典歌曲",
+    notes: [
+      ["C4",0.75],["C4",0.25],["D4",1],["C4",1],["F4",1],["E4",2],
+      ["C4",0.75],["C4",0.25],["D4",1],["C4",1],["G4",1],["F4",2],
+      ["C4",0.75],["C4",0.25],["C5",1],["A4",1],["F4",1],["E4",1],["D4",2],
+      ["A4",0.75],["A4",0.25],["G4",1],["F4",1],["G4",1],["C4",2],
+    ],
+  },
+  {
+    title: "两只老虎",
+    emoji: "🐯",
+    desc: "法国传统儿歌",
+    notes: [
+      ["C4",1],["D4",1],["E4",1],["C4",1],["C4",1],["D4",1],["E4",1],["C4",1],
+      ["E4",1],["F4",1],["G4",2],["E4",1],["F4",1],["G4",2],
+      ["G4",0.5],["F4",0.5],["E4",1],["C4",1],["G4",0.5],["F4",0.5],["E4",1],["C4",1],
+      ["C4",1],["G3",1],["C4",2],["C4",1],["G3",1],["C4",2],
+    ],
+  },
+];
+
+let singingNow = false;
+let singingStop = false;
+
+function playNote(freq, startTime, duration) {
+  const ctx = getAudio();
+  if (!ctx || !freq) return startTime + duration;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.value = freq;
+  // ADSR 包络让音色更柔和
+  gain.gain.setValueAtTime(0, startTime);
+  gain.gain.linearRampToValueAtTime(0.3, startTime + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.2, startTime + duration * 0.5);
+  gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 0.95);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration);
+  return startTime + duration;
+}
+
+async function playSong(song, opts = {}) {
+  if (singingNow) return;
+  singingNow = true;
+  singingStop = false;
+  const ctx = getAudio();
+  if (!ctx) { singingNow = false; return; }
+  let t = ctx.currentTime + 0.05;
+  const tempo = opts.tempo || 0.42;
+
+  // 唱歌时让乐乐嘴巴动
+  const leleMouth = document.querySelector(opts.mouthSelector || ".game-lele");
+  if (leleMouth) leleMouth.classList.add("singing");
+
+  for (const [note, beat] of song.notes) {
+    if (singingStop) break;
+    const freq = NOTE_FREQ[note] || 0;
+    const dur = beat * tempo;
+    t = playNote(freq, t, dur);
+  }
+  // 等待结束
+  await new Promise(r => setTimeout(r, (t - ctx.currentTime) * 1000 + 100));
+  if (leleMouth) leleMouth.classList.remove("singing");
+  singingNow = false;
+}
+
+function stopSong() {
+  singingStop = true;
+  if (audioCtx) audioCtx.suspend?.();
+}
+
+/* ============================================================
+   成就系统（localStorage 持久化）
+   ============================================================ */
+const ACHIEVEMENTS = [
+  { id: "first_correct", icon: "🌱", title: "初露锋芒", desc: "第一次答对题目", check: s => s.totalCorrect >= 1 },
+  { id: "ten_correct", icon: "⭐", title: "小试牛刀", desc: "累计答对 10 题", check: s => s.totalCorrect >= 10 },
+  { id: "fifty_correct", icon: "🏆", title: "拼音小能手", desc: "累计答对 50 题", check: s => s.totalCorrect >= 50 },
+  { id: "hundred_correct", icon: "👑", title: "拼音大师", desc: "累计答对 100 题", check: s => s.totalCorrect >= 100 },
+  { id: "perfect_5", icon: "💎", title: "完美连击", desc: "连续 5 题全对", check: s => s.maxStreak >= 5 },
+  { id: "perfect_10", icon: "🔥", title: "全连胜", desc: "连续 10 题全对", check: s => s.maxStreak >= 10 },
+  { id: "play_5_rounds", icon: "🎮", title: "乐此不疲", desc: "玩了 5 关游戏", check: s => s.gameRoundsPlayed >= 5 },
+  { id: "play_20_rounds", icon: "🎯", title: "闯关达人", desc: "玩了 20 关游戏", check: s => s.gameRoundsPlayed >= 20 },
+  { id: "song_1", icon: "🎵", title: "乐乐歌友", desc: "听乐乐唱第 1 首歌", check: s => s.songsHeard >= 1 },
+  { id: "song_3", icon: "🎶", title: "小小音乐家", desc: "听乐乐唱 3 首歌", check: s => s.songsHeard >= 3 },
+  { id: "song_all", icon: "🎤", title: "金曲全收藏", desc: `听乐乐唱完所有 ${SONGS.length} 首歌`, check: s => s.songsHeard >= SONGS.length },
+  { id: "explore_shengmu", icon: "🦈", title: "声母探险家", desc: "看完所有声母", check: s => s.explored.shengmu >= SHENGMU.length },
+  { id: "explore_yunmu", icon: "🐡", title: "韵母航海家", desc: "看完所有韵母", check: s => s.explored.yunmu >= YUNMU.length },
+  { id: "explore_zhengti", icon: "🐢", title: "整体认读大师", desc: "看完所有整体认读", check: s => s.explored.zhengti >= ZHENGTI.length },
+  { id: "level_2", icon: "🧩", title: "多面手", desc: "通过 2 种不同关卡", check: s => Object.values(s.levelWins).filter(x => x > 0).length >= 2 },
+  { id: "level_all", icon: "🌟", title: "全能冠军", desc: "通过所有 5 种关卡", check: s => Object.values(s.levelWins).filter(x => x > 0).length >= 5 },
+];
+
+const STORAGE_KEY = "ocean_pinyin_v2";
+let stats = loadStats();
+let unlockedSet = new Set(stats.unlocked || []);
+
+function defaultStats() {
+  return {
+    totalCorrect: 0,
+    maxStreak: 0,
+    currentStreak: 0,
+    gameRoundsPlayed: 0,
+    songsHeard: 0,
+    songsList: [],
+    explored: { shengmu: 0, yunmu: 0, zhengti: 0 },
+    levelWins: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+    unlocked: [],
+  };
+}
+function loadStats() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    return Object.assign(defaultStats(), s || {});
+  } catch { return defaultStats(); }
+}
+function saveStats() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch {}
+}
+
+function checkAchievements() {
+  const newlyUnlocked = [];
+  ACHIEVEMENTS.forEach(a => {
+    if (!unlockedSet.has(a.id) && a.check(stats)) {
+      unlockedSet.add(a.id);
+      stats.unlocked = Array.from(unlockedSet);
+      newlyUnlocked.push(a);
+    }
+  });
+  if (newlyUnlocked.length) {
+    saveStats();
+    newlyUnlocked.forEach((a, i) => {
+      setTimeout(() => showAchievementToast(a), i * 1200);
+    });
+  }
+}
+
+function showAchievementToast(a) {
+  let wrap = document.getElementById("toastWrap");
+  if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.id = "toastWrap";
+    wrap.className = "toast-wrap";
+    document.body.appendChild(wrap);
+  }
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `
+    <span class="toast-icon">${a.icon}</span>
+    <div class="toast-text">
+      <div class="toast-title">解锁成就！</div>
+      <div class="toast-name">${a.title}</div>
+      <div class="toast-desc">${a.desc}</div>
+    </div>
+  `;
+  wrap.appendChild(t);
+  setTimeout(() => t.classList.add("show"), 10);
+  setTimeout(() => {
+    t.classList.remove("show");
+    setTimeout(() => t.remove(), 400);
+  }, 3500);
+}
+
+function renderAchievementsPanel() {
+  const panel = document.getElementById("achievementsGrid");
+  if (!panel) return;
+  const total = ACHIEVEMENTS.length;
+  const got = unlockedSet.size;
+  document.getElementById("achievementsCount").textContent = `${got} / ${total}`;
+  panel.innerHTML = ACHIEVEMENTS.map(a => {
+    const has = unlockedSet.has(a.id);
+    return `<div class="ach-card ${has ? "unlocked" : "locked"}">
+      <span class="ach-icon">${has ? a.icon : "🔒"}</span>
+      <div class="ach-info">
+        <div class="ach-title">${a.title}</div>
+        <div class="ach-desc">${a.desc}</div>
+      </div>
+    </div>`;
+  }).join("");
 }
 
 /* ---------- 视图切换 ---------- */
@@ -274,6 +603,7 @@ const views = {
   list: document.getElementById("listView"),
   detail: document.getElementById("detailView"),
   game: document.getElementById("gameView"),
+  achievements: document.getElementById("achievementsView"),
 };
 const navBack = document.getElementById("navBack");
 const topTitle = document.getElementById("topTitle");
@@ -283,7 +613,6 @@ const historyStack = [];
 function showView(name, push = true) {
   Object.entries(views).forEach(([k, el]) => {
     el.hidden = (k !== name);
-    if (k === name) el.classList.add("view");
   });
   if (push && currentView) historyStack.push(currentView);
   currentView = name;
@@ -398,25 +727,37 @@ function renderDetail(cat, idx) {
         setLeleGuideBubble("听清楚了吗？我们再读一次～");
       }
       if (act === "word") {
-        speak(item.py, 0.8);
+        speakWord(item.word); // 修复：读汉字而非拼音
         setLeleGuideBubble(`「${item.word}」你记住了吗？`);
       }
       if (act === "next") {
         const next = (idx + 1) % meta.data.length;
+        // 记录探索进度
+        stats.explored[cat] = Math.max(stats.explored[cat] || 0, next + 1);
+        saveStats();
+        checkAchievements();
         renderDetail(cat, next);
       }
       if (act === "prev") {
         const prev = (idx - 1 + meta.data.length) % meta.data.length;
+        stats.explored[cat] = Math.max(stats.explored[cat] || 0, prev + 1);
+        saveStats();
+        checkAchievements();
         renderDetail(cat, prev);
       }
     });
   });
   document.querySelectorAll("#detailCard .ex-chip").forEach(chip => {
     chip.addEventListener("click", () => {
-      speak(chip.dataset.text, 0.8);
+      speakExample(chip.dataset.text); // 修复：只读汉字
       setLeleGuideBubble("多读多练，就会越来越棒！🌟");
     });
   });
+
+  // 记录探索进度
+  stats.explored[cat] = Math.max(stats.explored[cat] || 0, idx + 1);
+  saveStats();
+  checkAchievements();
 
   // 进入详情时先读一次
   setTimeout(() => speakPinyin(item.pinyin), 150);
@@ -464,18 +805,72 @@ function celebrateLele() {
   setTimeout(() => el.classList.remove("celebrate"), 1600);
 }
 
-/* ---------- 游戏：听声音找拼音 ---------- */
-const allItems = [...SHENGMU, ...YUNMU, ...ZHENGTI].map((it, i) => ({ ...it, _cat: i < SHENGMU.length ? "shengmu" : i < SHENGMU.length + YUNMU.length ? "yunmu" : "zhengti" }));
+/* ============================================================
+   游戏系统 — 5 种关卡 + 唱歌奖励 + 成就统计
+   ============================================================ */
+const allItems = [...SHENGMU, ...YUNMU, ...ZHENGTI].map((it, i) => ({
+  ...it,
+  _cat: i < SHENGMU.length ? "shengmu" : i < SHENGMU.length + YUNMU.length ? "yunmu" : "zhengti",
+}));
 
-let gameScore = 0;
-let gameRound = 0;
+const LEVELS = [
+  { id: 1, name: "听音选拼", emoji: "🎧", desc: "听声音，选对拼音", color: "#ff8a65" },
+  { id: 2, name: "看图选拼", emoji: "👀", desc: "看动物，选拼音", color: "#4dd0e1" },
+  { id: 3, name: "找同类", emoji: "🔍", desc: "找出相同声母的动物", color: "#81c784" },
+  { id: 4, name: "押韵大冒险", emoji: "🎵", desc: "找出和目标押韵的拼音", color: "#ffb74d" },
+  { id: 5, name: "拼读小能手", emoji: "🧩", desc: "看图，把声母韵母拼起来", color: "#ba68c8" },
+];
+
+let gameScore = 0;          // 当前关卡的星数
+let gameRound = 0;          // 当前关卡第几题
+let gameStreak = 0;          // 当前连击
+let currentLevelId = null;
 let gameCurrent = null;
 let gameLocked = false;
+let starsThisSession = 0;   // 本局累计星星（用于触发唱歌）
 
-function startGame() {
+function showLevelSelect() {
+  topTitle.textContent = "🎮 拼音闯关";
+  document.getElementById("gameStage").hidden = true;
+  document.getElementById("levelSelect").hidden = false;
+  // 渲染关卡卡片
+  const grid = document.getElementById("levelCards");
+  grid.innerHTML = LEVELS.map(l => {
+    const wins = stats.levelWins[l.id] || 0;
+    return `<button class="level-card" data-level="${l.id}" style="--lv-color:${l.color}">
+      <span class="lv-emoji">${l.emoji}</span>
+      <span class="lv-name">${l.name}</span>
+      <span class="lv-desc">${l.desc}</span>
+      <span class="lv-wins">胜场 ${wins}</span>
+    </button>`;
+  }).join("");
+  grid.querySelectorAll(".level-card").forEach(c => {
+    c.addEventListener("click", () => startLevel(parseInt(c.dataset.level)));
+  });
+  // 渲染成就面板
+  renderAchievementsPanel();
+  showView("game");
+}
+
+function startLevel(levelId) {
+  currentLevelId = levelId;
   gameScore = 0;
   gameRound = 0;
+  gameStreak = 0;
+  starsThisSession = 0;
+  document.getElementById("levelSelect").hidden = true;
+  document.getElementById("gameStage").hidden = false;
+  document.getElementById("gameLevelTitle").textContent = `${LEVELS[levelId-1].emoji} ${LEVELS[levelId-1].name}`;
   nextRound();
+}
+
+function quitToLevelSelect() {
+  stopSong();
+  if (synth) synth.cancel();
+  gameScore = 0;
+  gameRound = 0;
+  document.getElementById("gameStage").hidden = true;
+  document.getElementById("levelSelect").hidden = false;
 }
 
 function nextRound() {
@@ -484,69 +879,246 @@ function nextRound() {
   document.getElementById("gameScore").textContent = gameScore;
   document.getElementById("gameRound").textContent = gameRound;
   document.getElementById("gameFeedback").textContent = "";
-
-  // 乐乐随机鼓励
   setGameLeleBubble(LELE_GAME_PROMPTS[Math.floor(Math.random() * LELE_GAME_PROMPTS.length)]);
 
-  // 随机出一道题
-  const target = allItems[Math.floor(Math.random() * allItems.length)];
-  gameCurrent = target;
+  // 不同关卡走不同出题逻辑
+  if (currentLevelId === 1) makeListenRound();
+  else if (currentLevelId === 2) makePictureRound();
+  else if (currentLevelId === 3) makeSameShengmuRound();
+  else if (currentLevelId === 4) makeRhymeRound();
+  else if (currentLevelId === 5) makeSpellRound();
+}
 
-  // 出 4 个选项，包含正确答案
-  const opts = [target];
-  while (opts.length < 4) {
-    const cand = allItems[Math.floor(Math.random() * allItems.length)];
-    if (!opts.some(o => o.pinyin === cand.pinyin)) opts.push(cand);
-  }
-  opts.sort(() => Math.random() - 0.5);
-
-  document.getElementById("gameQuestion").innerHTML = `
-    <div class="gq-prompt">🔊 听一听，这是哪个拼音？点 🔊 再选答案</div>
+/* —— 关卡1：听音选拼音 —— */
+function makeListenRound() {
+  const target = pick(allItems);
+  gameCurrent = { correct: target, kind: "pinyin" };
+  const opts = pick4(target, allItems, "pinyin");
+  renderQuestion(`
+    <div class="gq-prompt">🔊 听一听，这是哪个拼音？</div>
     <div class="gq-emoji">${target.emoji}</div>
     <button class="btn btn-play" id="replayBtn">🔊 再听一次</button>
-  `;
+  `);
   document.getElementById("replayBtn").addEventListener("click", () => {
     speakPinyin(target.pinyin);
     setGameLeleBubble("我们再听一次，仔细听哦～");
   });
-
-  const optWrap = document.getElementById("gameOptions");
-  optWrap.innerHTML = "";
-  opts.forEach(o => {
-    const b = document.createElement("button");
-    b.className = "opt-btn";
-    b.textContent = o.pinyin;
-    b.addEventListener("click", () => handleAnswer(o, b));
-    optWrap.appendChild(b);
-  });
-
-  // 自动播放一次
+  renderOptions(opts.map(o => ({ text: o.pinyin, value: o.pinyin })), target.pinyin);
   setTimeout(() => speakPinyin(target.pinyin), 250);
 }
 
-function handleAnswer(chosen, btn) {
+/* —— 关卡2：看图选拼音 —— */
+function makePictureRound() {
+  const target = pick(allItems);
+  gameCurrent = { correct: target, kind: "pinyin" };
+  const opts = pick4(target, allItems, "pinyin");
+  renderQuestion(`
+    <div class="gq-prompt">👀 这是什么动物？选它的拼音</div>
+    <div class="gq-emoji big">${target.emoji}</div>
+    <div class="gq-hint">${target.word}</div>
+  `);
+  renderOptions(opts.map(o => ({ text: o.pinyin, value: o.pinyin })), target.pinyin);
+  setTimeout(() => speakWord(target.word), 250);
+}
+
+/* —— 关卡3：找同类（相同声母）—— */
+function makeSameShengmuRound() {
+  // 选一个声母作为目标，找出 4 个动物里有几个是这个声母
+  const sm = pick(SHENGMU);
+  // 选 1 个匹配的动物（声母开头匹配）
+  const matching = allItems.filter(it => {
+    if (it._cat !== "shengmu") return false;
+    // 找对应声母的海洋词汇
+    return EXTRA_EXAMPLES.shengmu[sm.pinyin] && EXTRA_EXAMPLES.shengmu[sm.pinyin].some(ex => ex.includes(it.word));
+  });
+  // 改用更简单方式：4 个动物，2 个声母 X 开头，2 个不是
+  // 用海洋动物词汇表筛选 — 这里直接用 SHENGMU 数组
+  const correct = sm;
+  const wrongs = SHENGMU.filter(s => s.pinyin !== sm.pinyin);
+  const opts = [correct, ...sample(wrongs, 3)];
+  shuffle(opts);
+  gameCurrent = { correct: sm.pinyin, kind: "shengmu", targetItem: sm };
+
+  renderQuestion(`
+    <div class="gq-prompt">🔍 这些动物里，哪个的<b>声母是「${sm.pinyin}」</b>？</div>
+    <div class="gq-emoji big">${sm.emoji}</div>
+    <div class="gq-hint">提示：${sm.word}（${sm.py}）</div>
+  `);
+  // 选项是声母
+  renderOptions(opts.map(o => ({ text: o.pinyin, value: o.pinyin })), sm.pinyin);
+  setTimeout(() => speakPinyin(sm.pinyin), 250);
+}
+
+/* —— 关卡4：押韵大冒险 —— */
+function makeRhymeRound() {
+  // 选一个韵母，找押韵的海洋动物
+  const ym = pick(YUNMU);
+  // 押韵：以这个韵母结尾的拼音（用海洋动物的拼音）
+  const rhyming = allItems.filter(it => {
+    if (!it.py) return false;
+    return it.py.split(" ").some(p => p.includes(ym.pinyin.replace(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g, c => {
+      const map = { ā:"a",á:"a",ǎ:"a",à:"a",ē:"e",é:"e",ě:"e",è:"e",ī:"i",í:"i",ǐ:"i",ì:"i",ō:"o",ó:"o",ǒ:"o",ò:"o",ū:"u",ú:"u",ǔ:"u",ù:"u",ǖ:"ü",ǘ:"ü",ǚ:"ü",ǜ:"ü" };
+      return map[c] || c;
+    })));
+  });
+  // 找一个真正押韵的动物
+  let correctItem = null;
+  for (const it of rhyming) {
+    if (it.py.includes(ym.pinyin) || it._cat === "yunmu") {
+      correctItem = it;
+      break;
+    }
+  }
+  if (!correctItem) correctItem = pick(allItems);
+  const opts = pick4(correctItem, allItems, "pinyin");
+  gameCurrent = { correct: correctItem.pinyin, kind: "rhyme", ym };
+  renderQuestion(`
+    <div class="gq-prompt">🎵 哪个动物和「${ym.pinyin}」押韵？</div>
+    <div class="gq-emoji big">${correctItem.emoji}</div>
+    <div class="gq-hint">提示：它的拼音是「${correctItem.pinyin}」</div>
+  `);
+  renderOptions(opts.map(o => ({ text: o.pinyin, value: o.pinyin })), correctItem.pinyin);
+  setTimeout(() => speakPinyin(ym.pinyin), 250);
+}
+
+/* —— 关卡5：拼读小能手（声母+韵母=拼音）—— */
+function makeSpellRound() {
+  // 从声母韵母组合里出题
+  const sm = pick(SHENGMU);
+  const ym = pick(YUNMU);
+  const correctSyllable = sm.pinyin + ym.pinyin;
+  gameCurrent = { correct: correctSyllable, kind: "spell", sm, ym };
+  // 干扰选项
+  const otherSms = SHENGMU.filter(s => s.pinyin !== sm.pinyin);
+  const wrongs = [
+    pick(otherSms).pinyin + ym.pinyin,
+    sm.pinyin + pick(YUNMU.filter(y => y.pinyin !== ym.pinyin)).pinyin,
+    pick(otherSms).pinyin + pick(YUNMU.filter(y => y.pinyin !== ym.pinyin)).pinyin,
+  ];
+  const opts = shuffle([{ text: correctSyllable, value: correctSyllable }, ...wrongs.map(w => ({ text: w, value: w }))]);
+  renderQuestion(`
+    <div class="gq-prompt">🧩 把声母「${sm.pinyin}」和韵母「${ym.pinyin}」拼起来，是哪个？</div>
+    <div class="gq-emoji">${sm.emoji}${ym.emoji}</div>
+    <button class="btn btn-play" id="replayBtn">🔊 听提示</button>
+  `);
+  document.getElementById("replayBtn").addEventListener("click", () => {
+    speakPinyin(sm.pinyin);
+    setTimeout(() => speakPinyin(ym.pinyin), 800);
+  });
+  renderOptions(opts, correctSyllable);
+  setTimeout(() => speakPinyin(sm.pinyin), 250);
+}
+
+/* —— 通用辅助：渲染题目、选项、判分 —— */
+function renderQuestion(html) {
+  document.getElementById("gameQuestion").innerHTML = html;
+}
+
+function renderOptions(opts, correctValue) {
+  const wrap = document.getElementById("gameOptions");
+  wrap.innerHTML = "";
+  opts.forEach(o => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.textContent = o.text;
+    b.addEventListener("click", () => handleAnswer(o.value === correctValue, b, correctValue));
+    wrap.appendChild(b);
+  });
+}
+
+function handleAnswer(correct, btn, correctValue) {
   if (gameLocked) return;
   gameLocked = true;
-  const correct = chosen.pinyin === gameCurrent.pinyin;
   const fb = document.getElementById("gameFeedback");
+
   if (correct) {
     btn.classList.add("correct");
     gameScore += 1;
-    fb.innerHTML = `🎉 真棒！“${gameCurrent.pinyin}”就是 <b>${gameCurrent.word}</b> ${gameCurrent.emoji}`;
+    starsThisSession += 1;
+    gameStreak += 1;
+    stats.totalCorrect += 1;
+    stats.currentStreak = gameStreak;
+    stats.maxStreak = Math.max(stats.maxStreak, gameStreak);
+    // 记一次胜场到当前关卡
+    if (currentLevelId) {
+      stats.levelWins[currentLevelId] = (stats.levelWins[currentLevelId] || 0) + 1;
+      stats.gameRoundsPlayed = (stats.gameRoundsPlayed || 0) + 1;
+    }
+    fb.innerHTML = `🎉 真棒！答对啦～`;
     celebrateLele();
     setGameLeleBubble(LELE_CELEBRATIONS[Math.floor(Math.random() * LELE_CELEBRATIONS.length)], "correct");
-    speakPinyin(gameCurrent.pinyin);
+    // 答对 3 题触发乐乐唱歌
+    if (starsThisSession >= 3 && starsThisSession % 3 === 0) {
+      setTimeout(() => triggerLeleSing(), 800);
+    } else {
+      if (gameCurrent && gameCurrent.kind === "pinyin" && gameCurrent.correct) {
+        speakPinyin(gameCurrent.correct.pinyin);
+      }
+    }
   } else {
     btn.classList.add("wrong");
     document.querySelectorAll("#gameOptions .opt-btn").forEach(b => {
-      if (b.textContent === gameCurrent.pinyin) b.classList.add("correct");
+      if (b.textContent === correctValue) b.classList.add("correct");
     });
-    fb.innerHTML = `🐠 没关系！正确答案是 <b>${gameCurrent.pinyin}</b>（${gameCurrent.word}）`;
+    gameStreak = 0;
+    stats.currentStreak = 0;
+    fb.innerHTML = `🐠 没关系！正确答案是 <b>${correctValue}</b>`;
     setGameLeleBubble(LELE_ENCOURAGEMENTS[Math.floor(Math.random() * LELE_ENCOURAGEMENTS.length)], "wrong");
-    speakPinyin(gameCurrent.pinyin);
   }
+
   document.getElementById("gameScore").textContent = gameScore;
-  setTimeout(nextRound, 1900);
+  saveStats();
+  checkAchievements();
+
+  if (!singingNow) {
+    setTimeout(nextRound, 1600);
+  }
+}
+
+/* —— 乐乐唱歌触发 —— */
+async function triggerLeleSing() {
+  // 选一首还没听过的歌（如果都听过，随机选）
+  const unheard = SONGS.filter(s => !stats.songsList.includes(s.title));
+  const song = unheard.length ? pick(unheard) : pick(SONGS);
+  if (!stats.songsList.includes(song.title)) {
+    stats.songsList.push(song.title);
+    stats.songsHeard = stats.songsList.length;
+    saveStats();
+  }
+  setGameLeleBubble(`🎵 乐乐给你唱一首「${song.title}」！`, "correct");
+  document.getElementById("gameFeedback").innerHTML = `🎵 乐乐正在唱：<b>${song.title}</b> ${song.emoji}<br/><small>${song.desc}</small>`;
+  // 唱歌期间禁用选项
+  document.querySelectorAll("#gameOptions .opt-btn").forEach(b => b.disabled = true);
+  await playSong(song, { mouthSelector: ".game-lele" });
+  document.querySelectorAll("#gameOptions .opt-btn").forEach(b => b.disabled = false);
+  checkAchievements();
+  setGameLeleBubble("乐乐唱完啦！继续加油～🌟");
+  setTimeout(nextRound, 800);
+}
+
+/* —— 通用工具 —— */
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function sample(arr, n) {
+  const c = [...arr]; const r = [];
+  for (let i = 0; i < n && c.length; i++) {
+    r.push(c.splice(Math.floor(Math.random() * c.length), 1)[0]);
+  }
+  return r;
+}
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function pick4(target, arr, key) {
+  const opts = [target];
+  while (opts.length < 4) {
+    const c = pick(arr);
+    if (!opts.some(o => o[key] === c[key])) opts.push(c);
+  }
+  return shuffle(opts);
 }
 
 /* ---------- 首页交互 ---------- */
@@ -554,14 +1126,40 @@ document.querySelectorAll(".category-card").forEach(card => {
   card.addEventListener("click", () => {
     const cat = card.dataset.cat;
     if (cat === "game") {
-      topTitle.textContent = "🎮 拼音小游戏";
-      startGame();
-      showView("game");
+      showLevelSelect();
+    } else if (cat === "achievements") {
+      renderAchievementsPage();
+      showView("achievements");
     } else {
       renderList(cat);
       showView("list");
     }
   });
+});
+
+/* ---------- 成就独立页 ---------- */
+function renderAchievementsPage() {
+  topTitle.textContent = "🏅 我的成就";
+  const total = ACHIEVEMENTS.length;
+  const got = unlockedSet.size;
+  document.getElementById("achPageCount").textContent = got;
+  document.getElementById("achPageTotal").textContent = total;
+  document.getElementById("achPageGrid").innerHTML = ACHIEVEMENTS.map(a => {
+    const has = unlockedSet.has(a.id);
+    return `<div class="ach-card ${has ? "unlocked" : "locked"}">
+      <span class="ach-icon">${has ? a.icon : "🔒"}</span>
+      <div class="ach-info">
+        <div class="ach-title">${a.title}</div>
+        <div class="ach-desc">${a.desc}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+/* ---------- 退出按钮 ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  const q = document.getElementById("quitBtn");
+  if (q) q.addEventListener("click", quitToLevelSelect);
 });
 
 /* ---------- 装饰：气泡 & 游动生物 ---------- */

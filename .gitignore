@@ -13,3 +13,4 @@ Thumbs.db
 # Temp
 *.tmp
 __pycache__/
+.trae-html-share-packages/
