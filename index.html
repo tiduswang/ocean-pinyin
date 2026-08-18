@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>海洋拼音乐园 · 乐乐陪你学拼音</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== 乐乐 SVG 卡通形象模板 =====
+       根据照片设计：齐刘海 + 两个小辫子 + 笑眯眯 + 粉色外套内搭白T
+       可重复使用，放在多个页面不同位置 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- 乐乐卡通形象：齐刘海 · 两个小辫子 · 粉外套· 笑眯眯 -->
+      <symbol id="lele-svg" viewBox="0 0 220 260">
+        <!-- 阴影 -->
+        <ellipse cx="110" cy="252" rx="48" ry="6" fill="rgba(0,0,0,0.18)" />
+
+        <!-- 身体（粉色外套 + 白T内搭） -->
+        <path d="M55 205 Q52 248 62 250 L158 250 Q168 248 165 205 Q162 180 142 176 L78 176 Q58 180 55 205 Z"
+              fill="#ffb4c4" stroke="#e8839a" stroke-width="2" />
+        <!-- 外套拉链 -->
+        <line x1="110" y1="178" x2="110" y2="248" stroke="#e8839a" stroke-width="2" />
+        <circle cx="110" cy="200" r="3" fill="#ff7043" />
+        <circle cx="110" cy="224" r="3" fill="#ff7043" />
+        <!-- 白色内搭 -->
+        <rect x="90" y="176" width="40" height="22" fill="#ffffff" rx="6" />
+        <path d="M100 176 Q110 184 120 176" fill="none" stroke="#ffd54f" stroke-width="2" />
+
+        <!-- 胳膊（左） -->
+        <g class="lele-arm-left">
+          <path d="M58 188 Q38 208 42 228 Q46 242 60 236 Q72 228 72 210 Q70 196 58 188 Z"
+                fill="#ffb4c4" stroke="#e8839a" stroke-width="2" />
+          <!-- 小手 -->
+          <circle cx="46" cy="232" r="10" fill="#ffe0c2" stroke="#e6b38a" stroke-width="1.5" />
+        </g>
+        <!-- 胳膊（右，抬起招手） -->
+        <g class="lele-arm-right">
+          <path d="M162 188 Q186 170 196 152 Q204 136 190 130 Q176 128 172 144 Q168 162 148 178 Z"
+                fill="#ffb4c4" stroke="#e8839a" stroke-width="2" />
+          <!-- 小手（招手） -->
+          <circle cx="198" cy="130" r="10" fill="#ffe0c2" stroke="#e6b38a" stroke-width="1.5" />
+          <!-- 小拇指头（张开的手指） -->
+          <ellipse cx="206" cy="122" rx="3" ry="6" fill="#ffe0c2" stroke="#e6b38a" stroke-width="1.2" transform="rotate(-10 206 122)"/>
+          <ellipse cx="200" cy="118" rx="3" ry="6" fill="#ffe0c2" stroke="#e6b38a" stroke-width="1.2" transform="rotate(-25 200 118)"/>
+          <ellipse cx="193" cy="118" rx="3" ry="6" fill="#ffe0c2" stroke="#e6b38a" stroke-width="1.2" transform="rotate(-40 193 118)"/>
+        </g>
+
+        <!-- 脖子 -->
+        <rect x="100" y="162" width="20" height="18" rx="6" fill="#ffe0c2" stroke="#e6b38a" stroke-width="1.5" />
+
+        <!-- 头 -->
+        <ellipse cx="110" cy="118" rx="58" ry="56" fill="#ffe0c2" stroke="#e6b38a" stroke-width="2" />
+        <!-- 脸颊红晕 -->
+        <ellipse cx="70" cy="130" rx="9" ry="6" fill="#ffb8c2" opacity="0.85" />
+        <ellipse cx="150" cy="130" rx="9" ry="6" fill="#ffb8c2" opacity="0.85" />
+
+        <!-- 头发底色（深棕/黑色齐刘海短发） -->
+        <path d="M54 100 Q52 58 110 52 Q168 58 166 100 L162 94 Q158 76 110 72 Q62 76 58 94 Z"
+              fill="#3a2518" />
+        <!-- 齐刘海（特征！） -->
+        <path d="M56 92 Q62 66 110 60 Q158 66 164 92 L156 88 Q148 98 136 86 Q124 94 110 86 Q96 94 84 86 Q72 98 64 88 Z"
+              fill="#3a2518" />
+        <!-- 鬓角发丝细节 -->
+        <path d="M62 100 Q58 112 62 122 L68 118 Q66 108 68 100 Z" fill="#3a2518" />
+        <path d="M158 100 Q162 112 158 122 L152 118 Q154 108 152 100 Z" fill="#3a2518" />
+
+        <!-- 左小辫子（特征！） -->
+        <g class="lele-pigtail-left">
+          <ellipse cx="38" cy="126" rx="10" ry="14" fill="#3a2518" transform="rotate(-20 38 126)"/>
+          <ellipse cx="34" cy="140" rx="8" ry="10" fill="#3a2518" transform="rotate(-10 34 140)"/>
+          <!-- 粉色发绳 -->
+          <circle cx="34" cy="148" r="5" fill="#ff8a9b" />
+          <circle cx="34" cy="148" r="2" fill="#ffe9b3" />
+        </g>
+        <!-- 右小辫子（特征！） -->
+        <g class="lele-pigtail-right">
+          <ellipse cx="182" cy="126" rx="10" ry="14" fill="#3a2518" transform="rotate(20 182 126)"/>
+          <ellipse cx="186" cy="140" rx="8" ry="10" fill="#3a2518" transform="rotate(10 186 140)"/>
+          <!-- 粉色发绳 -->
+          <circle cx="186" cy="148" r="5" fill="#ff8a9b" />
+          <circle cx="186" cy="148" r="2" fill="#ffe9b3" />
+        </g>
+
+        <!-- 眼睛（笑眯眯的弯月眼） -->
+        <g class="lele-eyes">
+          <!-- 左眼 -->
+          <path d="M80 112 Q88 104 96 112" fill="none" stroke="#3a2518" stroke-width="3.2" stroke-linecap="round" />
+          <!-- 右眼 -->
+          <path d="M124 112 Q132 104 140 112" fill="none" stroke="#3a2518" stroke-width="3.2" stroke-linecap="round" />
+        </g>
+        <!-- 小睫毛 -->
+        <path d="M78 108 L74 104" stroke="#3a2518" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M142 108 L146 104" stroke="#3a2518" stroke-width="1.5" stroke-linecap="round" />
+
+        <!-- 鼻子 -->
+        <path d="M110 128 Q106 132 104 130 M110 128 Q114 132 116 130"
+              fill="none" stroke="#d18e60" stroke-width="1.6" stroke-linecap="round" />
+
+        <!-- 嘴巴（张开微笑） -->
+        <path d="M96 144 Q110 160 124 144 Q120 150 110 150 Q100 150 96 144 Z"
+              fill="#e8596a" stroke="#c04a59" stroke-width="1.5" />
+        <!-- 小舌头 -->
+        <ellipse cx="110" cy="150" rx="5" ry="3" fill="#ff8fa1" />
+        <!-- 小牙齿 -->
+        <rect x="104" y="144" width="5" height="3" fill="#fff" rx="0.5" />
+        <rect x="111" y="144" width="5" height="3" fill="#fff" rx="0.5" />
+
+        <!-- 姓名牌：乐乐 -->
+        <g>
+          <rect x="88" y="205" width="44" height="20" rx="6" fill="#4fc3f7" stroke="#1e88c7" stroke-width="1.5" />
+          <text x="110" y="219" text-anchor="middle" font-family="ZCOOL KuaiLe, cursive" font-size="14" fill="#fff" font-weight="700">乐乐</text>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 海底背景装饰 -->
+  <div class="ocean-bg">
+    <div class="seaweed seaweed-1"></div>
+    <div class="seaweed seaweed-2"></div>
+    <div class="seaweed seaweed-3"></div>
+    <div class="sand"></div>
+    <div class="bubbles" id="bubbles"></div>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <button class="nav-back" id="navBack" aria-label="返回">‹ 返回</button>
+    <h1 class="title" id="topTitle">🌊 海洋拼音乐园 · 乐乐陪你学</h1>
+    <div class="spacer">
+      <!-- 顶部小乐乐头像 -->
+      <svg class="top-lele" viewBox="0 0 220 260" width="44" height="52" aria-hidden="true">
+        <use href="#lele-svg" xlink:href="#lele-svg" />
+      </svg>
+    </div>
+  </header>
+
+  <!-- 主舞台 -->
+  <main class="stage" id="stage">
+    <!-- 首页 -->
+    <section class="view home-view" id="homeView">
+      <div class="hero">
+        <!-- 主角乐乐 + 欢迎语气泡 -->
+        <div class="hero-lele-wrap">
+          <svg class="hero-lele" viewBox="0 0 220 260" width="160" height="190" aria-label="乐乐">
+            <use href="#lele-svg" xlink:href="#lele-svg" />
+          </svg>
+          <div class="hero-bubble">
+            <b>嗨！我是乐乐～</b><br/>
+            今天一起去海底学拼音，好吗？🐟
+          </div>
+        </div>
+        <h2 class="hero-title">和乐乐·海洋动物一起学拼音</h2>
+        <p class="hero-sub">点一点，听一听，读一读，和乐乐、海豚、海龟交朋友吧！</p>
+      </div>
+
+      <div class="cards">
+        <button class="category-card card-shengmu" data-cat="shengmu">
+          <span class="cat-emoji">🦈</span>
+          <span class="cat-name">声母岛</span>
+          <span class="cat-desc">23个声母 · 乐乐带你来探险</span>
+          <span class="cat-go">出发 →</span>
+        </button>
+        <button class="category-card card-yunmu" data-cat="yunmu">
+          <span class="cat-emoji">🐡</span>
+          <span class="cat-name">韵母湾</span>
+          <span class="cat-desc">24个韵母 · 乐乐教你唱</span>
+          <span class="cat-go">出发 →</span>
+        </button>
+        <button class="category-card card-zhengti" data-cat="zhengti">
+          <span class="cat-emoji">🐢</span>
+          <span class="cat-name">整体认读礁</span>
+          <span class="cat-desc">16个音节 · 乐乐读你听</span>
+          <span class="cat-go">出发 →</span>
+        </button>
+        <button class="category-card card-game" data-cat="game">
+          <span class="cat-emoji">🐬</span>
+          <span class="cat-name">拼音小游戏</span>
+          <span class="cat-desc">乐乐出题 · 一起赢星星</span>
+          <span class="cat-go">开始玩 →</span>
+        </button>
+      </div>
+
+      <div class="floating-creatures" id="floatCreatures"></div>
+    </section>
+
+    <!-- 分类列表页 -->
+    <section class="view list-view" id="listView" hidden>
+      <div class="list-header">
+        <h2 class="list-title" id="listTitle"></h2>
+        <p class="list-tip" id="listTip"></p>
+      </div>
+      <div class="pinyin-grid" id="pinyinGrid"></div>
+    </section>
+
+    <!-- 详情页 -->
+    <section class="view detail-view" id="detailView" hidden>
+      <div class="detail-wrap">
+        <!-- 乐乐小向导 -->
+        <div class="lele-guide">
+          <svg class="lele-guide-svg" viewBox="0 0 220 260" width="110" height="130" aria-label="乐乐">
+            <use href="#lele-svg" xlink:href="#lele-svg" />
+          </svg>
+          <div class="lele-guide-bubble" id="leleGuideBubble">
+            跟我读，你也会！✨
+          </div>
+        </div>
+        <div class="detail-card" id="detailCard"></div>
+      </div>
+    </section>
+
+    <!-- 游戏页 -->
+    <section class="view game-view" id="gameView" hidden>
+      <div class="game-lele-row">
+        <svg class="game-lele" viewBox="0 0 220 260" width="100" height="118" aria-label="乐乐">
+          <use href="#lele-svg" xlink:href="#lele-svg" />
+        </svg>
+        <div class="game-lele-bubble" id="gameLeleBubble">
+          选一个拼音吧，加油！🌟
+        </div>
+      </div>
+      <div class="game-hud">
+        <div class="hud-item">⭐ <span id="gameScore">0</span></div>
+        <div class="hud-item">第 <span id="gameRound">1</span> 关</div>
+      </div>
+      <div class="game-question" id="gameQuestion"></div>
+      <div class="game-options" id="gameOptions"></div>
+      <div class="game-feedback" id="gameFeedback"></div>
+    </section>
+  </main>
+
+  <!-- 底部 -->
+  <footer class="footer">
+    <span>🐟 乐乐提示：点击拼音卡片可以听发音哦 🐢</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
