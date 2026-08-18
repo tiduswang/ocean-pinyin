@@ -11,139 +11,202 @@
 // 声母（23个）— 海洋主题
 const SHENGMU = [
   { pinyin: "b", word: "鲍鱼", emoji: "🦪", py: "bào yú",
-    desc: "鲍鱼紧紧贴在礁石上，遇到危险就吸得牢牢的。读 b 的时候，像把小嘴唇轻轻闭上再“啵”地打开。" },
+    desc: "鲍鱼紧紧贴在礁石上，遇到危险就吸得牢牢的。读 b 的时候，像把小嘴唇轻轻闭上再“啵”地打开。" ,
+        wiki: {"分类":"软体动物门","栖息地":"海洋礁石","食物":"海藻","体型":"10-30 厘米","趣味":"鲍鱼有几十只小眼睛，长在壳的边缘上！"} },
   { pinyin: "p", word: "螃蟹", emoji: "🦀", py: "páng xiè",
-    desc: "小螃蟹横着走路，举着两只大钳子。读 p 时，和 b 差不多，但要用力“噗”地吐一口气。" },
+    desc: "小螃蟹横着走路，举着两只大钳子。读 p 时，和 b 差不多，但要用力“噗”地吐一口气。" ,
+        wiki: {"分类":"甲壳纲","栖息地":"海边礁石","食物":"小鱼、贝类","体型":"5-30 厘米","趣味":"螃蟹横着走，因为腿关节只能左右弯曲！"} },
   { pinyin: "m", word: "鳗鱼", emoji: "🐟", py: "mán yú",
-    desc: "鳗鱼像长蛇一样在水里扭来扭去。读 m 时，嘴巴闭着，鼻子哼出“嗯嗯”的声音。" },
+    desc: "鳗鱼像长蛇一样在水里扭来扭去。读 m 时，嘴巴闭着，鼻子哼出“嗯嗯”的声音。" ,
+        wiki: {"分类":"鳗鲡目","栖息地":"海洋与河流","食物":"小鱼、虾","体型":"1-2 米","趣味":"鳗鱼宝宝叫'玻璃鳗'，透明得能看穿！"} },
   { pinyin: "f", word: "飞鱼", emoji: "🐠", py: "fēi yú",
-    desc: "飞鱼张开像翅膀一样的鳍，能飞出海面滑翔。读 f 时，上牙咬下嘴唇，轻轻吹气“夫——”。" },
+    desc: "飞鱼张开像翅膀一样的鳍，能飞出海面滑翔。读 f 时，上牙咬下嘴唇，轻轻吹气“夫——”。" ,
+        wiki: {"分类":"飞鱼科","栖息地":"热带海洋","食物":"浮游生物","体型":"30-45 厘米","趣味":"飞鱼能滑翔 400 米，是海上的小滑翔机！"} },
   { pinyin: "d", word: "海胆", emoji: "🦔", py: "hǎi dǎn",
-    desc: "海胆圆滚滚的，身上全是刺。读 d 时，舌尖顶住上牙膛，再轻轻弹开“得”。" },
+    desc: "海胆圆滚滚的，身上全是刺。读 d 时，舌尖顶住上牙膛，再轻轻弹开“得”。" ,
+        wiki: {"分类":"海胆纲","栖息地":"海底礁石","食物":"海藻","体型":"6-12 厘米","趣味":"海胆用管足走路，全身的刺是它的盾牌！"} },
   { pinyin: "t", word: "海豚", emoji: "🐬", py: "hǎi tún",
-    desc: "海豚最聪明啦，会跳出水面翻跟头。读 t 时，和 d 差不多，但要用力送出一口气“特”。" },
+    desc: "海豚最聪明啦，会跳出水面翻跟头。读 t 时，和 d 差不多，但要用力送出一口气“特”。" ,
+        wiki: {"分类":"鲸目","栖息地":"全球海域","食物":"鱼、乌贼","体型":"2-4 米","趣味":"海豚睡觉只闭一只眼，半个脑子在休息！"} },
   { pinyin: "n", word: "海牛", emoji: "🐋", py: "hǎi niú",
-    desc: "海牛慢吞吞地吃海草，被人叫“美人鱼”。读 n 时，舌尖顶住上牙膛，鼻子出气“呢”。" },
+    desc: "海牛慢吞吞地吃海草，被人叫“美人鱼”。读 n 时，舌尖顶住上牙膛，鼻子出气“呢”。" ,
+        wiki: {"分类":"海牛目","栖息地":"温暖浅海","食物":"海草","体型":"3-4 米","趣味":"海牛是'美人鱼'传说的原型，最爱吃素！"} },
   { pinyin: "l", word: "海龙", emoji: "🐉", py: "hǎi lóng",
-    desc: "海龙身上长着小叶子，藏在海藻里谁也找不到。读 l 时，舌尖顶住上牙膛，声音从两边出“勒”。" },
+    desc: "海龙身上长着小叶子，藏在海藻里谁也找不到。读 l 时，舌尖顶住上牙膛，声音从两边出“勒”。" ,
+        wiki: {"分类":"海龙科","栖息地":"热带浅海","食物":"小虾","体型":"15-30 厘米","趣味":"海龙爸爸负责生宝宝，是模范奶爸！"} },
   { pinyin: "g", word: "海龟", emoji: "🐢", py: "hǎi guī",
-    desc: "海龟背着大硬壳，能在海里游很远很远。读 g 时，舌根顶住软腭，再放开“哥”。" },
+    desc: "海龟背着大硬壳，能在海里游很远很远。读 g 时，舌根顶住软腭，再放开“哥”。" ,
+        wiki: {"分类":"海龟科","栖息地":"热带海域","食物":"水母、海藻","体型":"1-2 米","趣味":"海龟会流眼泪，其实是在排掉多余的盐！"} },
   { pinyin: "k", word: "贝壳", emoji: "🐚", py: "bèi ké",
-    desc: "海边能捡到漂亮的贝壳。读 k 时，和 g 差不多，但要用力送气“科”。" },
+    desc: "海边能捡到漂亮的贝壳。读 k 时，和 g 差不多，但要用力送气“科”。" ,
+        wiki: {"分类":"软体动物","栖息地":"海边沙滩","食物":"浮游生物","体型":"2-30 厘米","趣味":"把贝壳放耳边听到的'海声'，其实是环境回声！"} },
   { pinyin: "h", word: "海葵", emoji: "🪸", py: "hǎi kuí",
-    desc: "海葵像开在水下的花，小丑鱼最喜欢躲在里面。读 h 时，舌根靠近软腭，像哈气一样“喝”。" },
+    desc: "海葵像开在水下的花，小丑鱼最喜欢躲在里面。读 h 时，舌根靠近软腭，像哈气一样“喝”。" ,
+        wiki: {"分类":"珊瑚纲","栖息地":"海底礁石","食物":"小鱼","体型":"2-10 厘米","趣味":"海葵是动物！触手能放出小刺细胞抓猎物。"} },
   { pinyin: "j", word: "鲸鱼", emoji: "🐳", py: "jīng yú",
-    desc: "鲸鱼是海里最大的动物，会喷出高高的水柱。读 j 时，舌面贴住硬腭，轻轻放开“机”。" },
+    desc: "鲸鱼是海里最大的动物，会喷出高高的水柱。读 j 时，舌面贴住硬腭，轻轻放开“机”。" ,
+        wiki: {"分类":"鲸目","栖息地":"全球海域","食物":"磷虾、鱼","体型":"10-30 米","趣味":"蓝鲸是地球最大的动物，比恐龙还大！"} },
   { pinyin: "q", word: "旗鱼", emoji: "🐟", py: "qí yú",
-    desc: "旗鱼背上竖着像旗子一样的鳍，游得飞快。读 q 时，和 j 差不多，但要用力送气“七”。" },
+    desc: "旗鱼背上竖着像旗子一样的鳍，游得飞快。读 q 时，和 j 差不多，但要用力送气“七”。" ,
+        wiki: {"分类":"旗鱼科","栖息地":"热带海洋","食物":"小鱼、乌贼","体型":"2-3 米","趣味":"旗鱼是游泳冠军，能冲到 110 km/h！"} },
   { pinyin: "x", word: "海虾", emoji: "🦐", py: "hǎi xiā",
-    desc: "小虾米一弹一弹地后退，眼睛圆溜溜。读 x 时，舌面靠近硬腭，留条缝出气“西”。" },
+    desc: "小虾米一弹一弹地后退，眼睛圆溜溜。读 x 时，舌面靠近硬腭，留条缝出气“西”。" ,
+        wiki: {"分类":"甲壳纲","栖息地":"海底","食物":"小虫、藻类","体型":"5-25 厘米","趣味":"虾的心脏长在头里，一共有 9 个！"} },
   { pinyin: "zh", word: "章鱼", emoji: "🐙", py: "zhāng yú",
-    desc: "章鱼有八条腿，还会喷墨汁逃跑。读 zh 时，舌尖翘起顶住硬腭“知”。" },
+    desc: "章鱼有八条腿，还会喷墨汁逃跑。读 zh 时，舌尖翘起顶住硬腭“知”。" ,
+        wiki: {"分类":"八腕目","栖息地":"海底礁石","食物":"蟹、贝","体型":"30-90 厘米","趣味":"章鱼有三颗心脏、九个脑子，还会开瓶盖！"} },
   { pinyin: "ch", word: "赤魟", emoji: "🐟", py: "chì hóng",
-    desc: "赤魟扁扁的，像在水里飞翔。读 ch 时，和 zh 差不多，但要送气“吃”。" },
+    desc: "赤魟扁扁的，像在水里飞翔。读 ch 时，和 zh 差不多，但要送气“吃”。" ,
+        wiki: {"分类":"魟科","栖息地":"近海沙底","食物":"贝类、小虾","体型":"1-2 米","趣味":"赤魟尾巴有尖刺，被踩到会自卫反击！"} },
   { pinyin: "sh", word: "鲨鱼", emoji: "🦈", py: "shā yú",
-    desc: "鲨鱼牙齿尖尖的，是海里的大猎手。读 sh 时，舌尖翘起靠近硬腭“诗”。" },
+    desc: "鲨鱼牙齿尖尖的，是海里的大猎手。读 sh 时，舌尖翘起靠近硬腭“诗”。" ,
+        wiki: {"分类":"鲨形总目","栖息地":"全球海域","食物":"鱼、海豹","体型":"1-12 米","趣味":"鲨鱼一生能换 3 万颗牙，永远刷不完！"} },
   { pinyin: "r", word: "热带鱼", emoji: "🐡", py: "rè dài yú",
-    desc: "热带鱼穿着花花绿绿的衣服，游来游去真好看。读 r 时，和 sh 差不多，但嗓子要出声“日”。" },
+    desc: "热带鱼穿着花花绿绿的衣服，游来游去真好看。读 r 时，和 sh 差不多，但嗓子要出声“日”。" ,
+        wiki: {"分类":"鲈形目","栖息地":"热带珊瑚礁","食物":"藻类、小虾","体型":"5-30 厘米","趣味":"热带鱼五颜六色，方便在珊瑚里藏猫猫！"} },
   { pinyin: "z", word: "紫螺", emoji: "🐌", py: "zǐ luó",
-    desc: "紫螺的壳是紫色的，转着圈圈。读 z 时，舌尖平贴上门牙背后“资”。" },
+    desc: "紫螺的壳是紫色的，转着圈圈。读 z 时，舌尖平贴上门牙背后“资”。" ,
+        wiki: {"分类":"腹足纲","栖息地":"温暖海域","食物":"浮游生物","体型":"3-5 厘米","趣味":"紫螺会分泌紫色染料，古代人用来染衣服！"} },
   { pinyin: "c", word: "刺豚", emoji: "🐡", py: "cì tún",
-    desc: "刺豚一生气就鼓成圆球，浑身是刺。读 c 时，和 z 差不多，但用力送气“次”。" },
+    desc: "刺豚一生气就鼓成圆球，浑身是刺。读 c 时，和 z 差不多，但用力送气“次”。" ,
+        wiki: {"分类":"四齿鲀科","栖息地":"热带珊瑚礁","食物":"贝类、海胆","体型":"30-90 厘米","趣味":"刺豚一吸水就变大刺球，连鲨鱼都不敢吃！"} },
   { pinyin: "s", word: "海笋", emoji: "🦪", py: "hǎi sǔn",
-    desc: "海笋是一种会钻礁石的小贝类。读 s 时，舌尖靠近上门牙背后，出气“丝”。" },
+    desc: "海笋是一种会钻礁石的小贝类。读 s 时，舌尖靠近上门牙背后，出气“丝”。" ,
+        wiki: {"分类":"海螂科","栖息地":"礁石与木头","食物":"浮游生物","体型":"3-6 厘米","趣味":"海笋会钻进木头和石头里，是海底的钻洞高手！"} },
   { pinyin: "y", word: "海燕", emoji: "🕊️", py: "hǎi yàn",
-    desc: "海燕在海面上飞来飞去找小鱼。读 y 时，嘴角向两边咧开“衣”。" },
+    desc: "海燕在海面上飞来飞去找小鱼。读 y 时，嘴角向两边咧开“衣”。" ,
+        wiki: {"分类":"海燕科","栖息地":"远洋海面","食物":"小鱼、浮游生物","体型":"15-25 厘米","趣味":"海燕能在暴风雨里飞行，是大海的小勇士！"} },
   { pinyin: "w", word: "乌贼", emoji: "🦑", py: "wū zéi",
-    desc: "乌贼也叫墨鱼，会喷黑墨汁。读 w 时，嘴巴拢圆“乌”。" },
+    desc: "乌贼也叫墨鱼，会喷黑墨汁。读 w 时，嘴巴拢圆“乌”。" ,
+        wiki: {"分类":"乌贼目","栖息地":"海域","食物":"小虾、小鱼","体型":"10-30 厘米","趣味":"乌贼有 W 形瞳孔，还能 1 秒变色隐身！"} },
 ];
 
 // 韵母（24个）
 const YUNMU = [
   { pinyin: "a", word: "虾米", emoji: "🦐", py: "xiā mǐ",
-    desc: "读 a 时，嘴巴大大张开，像去医院看嗓子“啊——”。" },
+    desc: "读 a 时，嘴巴大大张开，像去医院看嗓子“啊——”。" ,
+        wiki: {"分类":"甲壳纲","栖息地":"浅海","食物":"藻类","体型":"2-5 厘米","趣味":"虾米是小虾晒干做的，鲜味超级浓！"} },
   { pinyin: "o", word: "鲍鱼", emoji: "🦪", py: "bào yú",
-    desc: "读 o 时，嘴巴拢圆，像公鸡打鸣“喔——”。" },
+    desc: "读 o 时，嘴巴拢圆，像公鸡打鸣“喔——”。" ,
+        wiki: {"分类":"软体动物门","栖息地":"海洋礁石","食物":"海藻","体型":"10-30 厘米","趣味":"鲍鱼有几十只小眼睛，长在壳的边缘上！"} },
   { pinyin: "e", word: "海蛇", emoji: "🐍", py: "hǎi shé",
-    desc: "读 e 时，嘴角向两边咧，像大白鹅叫“鹅——”。" },
+    desc: "读 e 时，嘴角向两边咧，像大白鹅叫“鹅——”。" ,
+        wiki: {"分类":"眼镜蛇科","栖息地":"热带海域","食物":"鱼、鱼卵","体型":"1-2 米","趣味":"海蛇毒比眼镜蛇强好几倍，但很少咬人！"} },
   { pinyin: "i", word: "鱼鳍", emoji: "🐟", py: "yú qí",
-    desc: "读 i 时，嘴角咧开露牙齿，像穿新衣服“衣——”。" },
+    desc: "读 i 时，嘴角咧开露牙齿，像穿新衣服“衣——”。" ,
+        wiki: {"分类":"鱼类器官","栖息地":"鱼类身上","食物":"—","体型":"随鱼大小","趣味":"鱼鳍帮鱼转向和平衡，鲨鱼鳍最出名！"} },
   { pinyin: "u", word: "海龟", emoji: "🐢", py: "hǎi guī",
-    desc: "读 u 时，嘴巴拢圆往前突，像小火车“乌——”。" },
+    desc: "读 u 时，嘴巴拢圆往前突，像小火车“乌——”。" ,
+        wiki: {"分类":"海龟科","栖息地":"热带海域","食物":"水母、海藻","体型":"1-2 米","趣味":"海龟会流眼泪，其实是在排掉多余的盐！"} },
   { pinyin: "ü", word: "小鱼", emoji: "🐠", py: "xiǎo yú",
-    desc: "读 ü 时，和 u 一样圆嘴巴，但牙齿要咬紧“淤——”。" },
+    desc: "读 ü 时，和 u 一样圆嘴巴，但牙齿要咬紧“淤——”。" ,
+        wiki: {"分类":"鱼类","栖息地":"海洋","食物":"浮游生物","体型":"1-10 厘米","趣味":"小鱼成群游叫'鱼群'，能迷惑大鱼！"} },
   { pinyin: "ai", word: "大海", emoji: "🌊", py: "dà hǎi",
-    desc: "读 ai 时，先 a 后 i 连起来，像喊人“哎——”。" },
+    desc: "读 ai 时，先 a 后 i 连起来，像喊人“哎——”。" ,
+        wiki: {"分类":"海洋环境","栖息地":"地球表面","食物":"—","体型":"覆盖地球 71%","趣味":"大海最深有 1 万多米，比珠峰还深！"} },
   { pinyin: "ei", word: "飞鱼", emoji: "🐟", py: "fēi yú",
-    desc: "读 ei 时，先 e 后 i 连起来，像使劲搬东西“欸——”。" },
+    desc: "读 ei 时，先 e 后 i 连起来，像使劲搬东西“欸——”。" ,
+        wiki: {"分类":"飞鱼科","栖息地":"热带海洋","食物":"浮游生物","体型":"30-45 厘米","趣味":"飞鱼能滑翔 400 米，是海上的小滑翔机！"} },
   { pinyin: "ui", word: "海葵", emoji: "🪸", py: "hǎi kuí",
-    desc: "读 ui 时，先 u 后 i 连起来，像吹口哨“喂——”。" },
+    desc: "读 ui 时，先 u 后 i 连起来，像吹口哨“喂——”。" ,
+        wiki: {"分类":"珊瑚纲","栖息地":"海底礁石","食物":"小鱼","体型":"2-10 厘米","趣味":"海葵是动物！触手能放出小刺细胞抓猎物。"} },
   { pinyin: "ao", word: "鲍鱼", emoji: "🦪", py: "bào yú",
-    desc: "读 ao 时，先 a 后 o 连起来，像比赛加油“熬——”。" },
+    desc: "读 ao 时，先 a 后 o 连起来，像比赛加油“熬——”。" ,
+        wiki: {"分类":"软体动物门","栖息地":"海洋礁石","食物":"海藻","体型":"10-30 厘米","趣味":"鲍鱼有几十只小眼睛，长在壳的边缘上！"} },
   { pinyin: "ou", word: "海鸥", emoji: "🕊️", py: "hǎi ōu",
-    desc: "读 ou 时，先 o 后 u 连起来，像海鸥叫“欧——”。" },
+    desc: "读 ou 时，先 o 后 u 连起来，像海鸥叫“欧——”。" ,
+        wiki: {"分类":"鸥科","栖息地":"海边","食物":"小鱼","体型":"40-50 厘米","趣味":"海鸥能喝海水，眼睛上方有排盐腺！"} },
   { pinyin: "iu", word: "海鳅", emoji: "🐟", py: "hǎi qiū",
-    desc: "读 iu 时，先 i 后 u 连起来，像小皮球“优——”。" },
+    desc: "读 iu 时，先 i 后 u 连起来，像小皮球“优——”。" ,
+        wiki: {"分类":"虾虎鱼科","栖息地":"近海泥沙","食物":"小虾","体型":"10-20 厘米","趣味":"海鳅爱趴在泥巴里，只露两只眼睛！"} },
   { pinyin: "ie", word: "螃蟹", emoji: "🦀", py: "páng xiè",
-    desc: "读 ie 时，先 i 后 e 连起来，像小树叶“耶——”。" },
+    desc: "读 ie 时，先 i 后 e 连起来，像小树叶“耶——”。" ,
+        wiki: {"分类":"甲壳纲","栖息地":"海边礁石","食物":"小鱼、贝类","体型":"5-30 厘米","趣味":"螃蟹横着走，因为腿关节只能左右弯曲！"} },
   { pinyin: "üe", word: "海月", emoji: "🌙", py: "hǎi yuè",
-    desc: "读 üe 时，先 ü 后 e 连起来，像看月亮“约——”。" },
+    desc: "读 üe 时，先 ü 后 e 连起来，像看月亮“约——”。" ,
+        wiki: {"分类":"洋须水母科","栖息地":"海面","食物":"浮游生物","体型":"10-30 厘米","趣味":"海月就是月亮水母，像一把透明小伞！"} },
   { pinyin: "er", word: "鱼耳", emoji: "👂", py: "yú ěr",
-    desc: "读 er 时，舌头往中间卷，像数数“二——”。" },
+    desc: "读 er 时，舌头往中间卷，像数数“二——”。" ,
+        wiki: {"分类":"鱼类器官","栖息地":"鱼头内","食物":"—","体型":"很小","趣味":"鱼没有外耳，但内耳能听声音、管平衡！"} },
   { pinyin: "an", word: "海胆", emoji: "🦔", py: "hǎi dǎn",
-    desc: "读 an 时，先 a 后 n，舌尖慢慢顶上牙膛“安——”。" },
+    desc: "读 an 时，先 a 后 n，舌尖慢慢顶上牙膛“安——”。" ,
+        wiki: {"分类":"海胆纲","栖息地":"海底礁石","食物":"海藻","体型":"6-12 厘米","趣味":"海胆用管足走路，全身的刺是它的盾牌！"} },
   { pinyin: "en", word: "海参", emoji: "🥒", py: "hǎi shēn",
-    desc: "读 en 时，先 e 后 n，鼻子出气“恩——”。" },
+    desc: "读 en 时，先 e 后 n，鼻子出气“恩——”。" ,
+        wiki: {"分类":"海参纲","栖息地":"海底沙泥","食物":"海底碎屑","体型":"10-30 厘米","趣味":"海参遇险会把内脏吐出来吓跑敌人！"} },
   { pinyin: "in", word: "金鱼", emoji: "🐠", py: "jīn yú",
-    desc: "读 in 时，先 i 后 n，像小铃铛“音——”。" },
+    desc: "读 in 时，先 i 后 n，像小铃铛“音——”。" ,
+        wiki: {"分类":"鲤科","栖息地":"淡水","食物":"鱼食、小虫","体型":"5-30 厘米","趣味":"金鱼是中国人养了 1000 多年的观赏鱼！"} },
   { pinyin: "un", word: "海豚", emoji: "🐬", py: "hǎi tún",
-    desc: "读 un 时，先 u 后 n，像小车轮“温——”。" },
+    desc: "读 un 时，先 u 后 n，像小车轮“温——”。" ,
+        wiki: {"分类":"鲸目","栖息地":"全球海域","食物":"鱼、乌贼","体型":"2-4 米","趣味":"海豚睡觉只闭一只眼，半个脑子在休息！"} },
   { pinyin: "ün", word: "海云", emoji: "☁️", py: "hǎi yún",
-    desc: "读 ün 时，先 ü 后 n，像天上云“晕——”。" },
+    desc: "读 ün 时，先 ü 后 n，像天上云“晕——”。" ,
+        wiki: {"分类":"海洋天气","栖息地":"海面上空","食物":"—","体型":"变幻无穷","趣味":"海上的云又白又厚，因为水汽特别足！"} },
   { pinyin: "ang", word: "海鲂", emoji: "🐟", py: "hǎi fáng",
-    desc: "读 ang 时，嘴巴张大，声音从鼻子出“昂——”。" },
+    desc: "读 ang 时，嘴巴张大，声音从鼻子出“昂——”。" ,
+        wiki: {"分类":"海鲂科","栖息地":"深海","食物":"小鱼","体型":"30-60 厘米","趣味":"海鲂身体薄薄的，侧面看大、正面看很窄！"} },
   { pinyin: "eng", word: "海风", emoji: "🌬️", py: "hǎi fēng",
-    desc: "读 eng 时，先 e 后 ng，像大风“哼——”。" },
+    desc: "读 eng 时，先 e 后 ng，像大风“哼——”。" ,
+        wiki: {"分类":"海洋现象","栖息地":"海面","食物":"—","体型":"范围很大","趣味":"白天风从海吹向陆地叫海风，晚上反过来！"} },
   { pinyin: "ing", word: "海星", emoji: "⭐", py: "hǎi xīng",
-    desc: "读 ing 时，先 i 后 ng，像小铃铛“叮铃——”。" },
+    desc: "读 ing 时，先 i 后 ng，像小铃铛“叮铃——”。" ,
+        wiki: {"分类":"海星纲","栖息地":"海底礁石","食物":"贝类","体型":"10-40 厘米","趣味":"海星能把胃翻出来消化食物，断腿还能再生！"} },
   { pinyin: "ong", word: "海龙", emoji: "🐉", py: "hǎi lóng",
-    desc: "读 ong 时，先 o 后 ng，像敲钟“咚——”。" },
+    desc: "读 ong 时，先 o 后 ng，像敲钟“咚——”。" ,
+        wiki: {"分类":"海龙科","栖息地":"热带浅海","食物":"小虾","体型":"15-30 厘米","趣味":"海龙爸爸负责生宝宝，是模范奶爸！"} },
 ];
 
 // 整体认读音节（16个）
 const ZHENGTI = [
   { pinyin: "zhi", word: "海蛭", emoji: "🪱", py: "hǎi zhì",
-    desc: "整体认读音节，直接读“知”。不用拼，一口读出来。" },
+    desc: "整体认读音节，直接读“知”。不用拼，一口读出来。" ,
+        wiki: {"分类":"吻蛭目","栖息地":"海域","食物":"鱼血","体型":"2-5 厘米","趣味":"海蛭会吸鱼的血，是海里的小吸血鬼！"} },
   { pinyin: "chi", word: "赤魟", emoji: "🐟", py: "chì hóng",
-    desc: "整体认读音节，直接读“吃”。不用拼，一口读出来。" },
+    desc: "整体认读音节，直接读“吃”。不用拼，一口读出来。" ,
+        wiki: {"分类":"魟科","栖息地":"近海沙底","食物":"贝类、小虾","体型":"1-2 米","趣味":"赤魟尾巴有尖刺，被踩到会自卫反击！"} },
   { pinyin: "shi", word: "海狮", emoji: "🦭", py: "hǎi shī",
-    desc: "整体认读音节，直接读“诗”。海狮会顶球表演哦。" },
+    desc: "整体认读音节，直接读“诗”。海狮会顶球表演哦。" ,
+        wiki: {"分类":"海狮科","栖息地":"海边","食物":"鱼、乌贼","体型":"2-3 米","趣味":"海狮能顶球、鼓掌，是海洋馆的明星！"} },
   { pinyin: "ri", word: "海日", emoji: "🌅", py: "hǎi rì",
-    desc: "整体认读音节，直接读“日”。海上升起的太阳真暖和。" },
+    desc: "整体认读音节，直接读“日”。海上升起的太阳真暖和。" ,
+        wiki: {"分类":"海洋景色","栖息地":"海面","食物":"—","体型":"—","趣味":"海上看日出，太阳像红气球从水里蹦出来！"} },
   { pinyin: "zi", word: "紫螺", emoji: "🐌", py: "zǐ luó",
-    desc: "整体认读音节，直接读“资”。不用拼，一口读出来。" },
+    desc: "整体认读音节，直接读“资”。不用拼，一口读出来。" ,
+        wiki: {"分类":"腹足纲","栖息地":"温暖海域","食物":"浮游生物","体型":"3-5 厘米","趣味":"紫螺会分泌紫色染料，古代人用来染衣服！"} },
   { pinyin: "ci", word: "刺豚", emoji: "🐡", py: "cì tún",
-    desc: "整体认读音节，直接读“次”。不用拼，一口读出来。" },
+    desc: "整体认读音节，直接读“次”。不用拼，一口读出来。" ,
+        wiki: {"分类":"四齿鲀科","栖息地":"热带珊瑚礁","食物":"贝类、海胆","体型":"30-90 厘米","趣味":"刺豚一吸水就变大刺球，连鲨鱼都不敢吃！"} },
   { pinyin: "si", word: "海蛳", emoji: "🐌", py: "hǎi sī",
-    desc: "整体认读音节，直接读“丝”。海蛳是种小海螺。" },
+    desc: "整体认读音节，直接读“丝”。海蛳是种小海螺。" ,
+        wiki: {"分类":"腹足纲","栖息地":"礁石","食物":"藻类","体型":"2-4 厘米","趣味":"海蛳壳像螺旋楼梯，一层层往上爬！"} },
   { pinyin: "yi", word: "贻贝", emoji: "🦪", py: "yí bèi",
-    desc: "整体认读音节，直接读“衣”。贻贝爱抱团住在一起。" },
+    desc: "整体认读音节，直接读“衣”。贻贝爱抱团住在一起。" ,
+        wiki: {"分类":"贻贝科","栖息地":"海边礁石","食物":"浮游生物","体型":"5-10 厘米","趣味":"贻贝用丝粘在石头上，风浪都吹不走！"} },
   { pinyin: "wu", word: "乌贼", emoji: "🦑", py: "wū zéi",
-    desc: "整体认读音节，直接读“乌”。乌贼会喷墨汁。" },
+    desc: "整体认读音节，直接读“乌”。乌贼会喷墨汁。" ,
+        wiki: {"分类":"乌贼目","栖息地":"海域","食物":"小虾、小鱼","体型":"10-30 厘米","趣味":"乌贼有 W 形瞳孔，还能 1 秒变色隐身！"} },
   { pinyin: "yu", word: "小鱼", emoji: "🐟", py: "xiǎo yú",
-    desc: "整体认读音节，直接读“鱼”。水里游来游去。" },
+    desc: "整体认读音节，直接读“鱼”。水里游来游去。" ,
+        wiki: {"分类":"鱼类","栖息地":"海洋","食物":"浮游生物","体型":"1-10 厘米","趣味":"小鱼成群游叫'鱼群'，能迷惑大鱼！"} },
   { pinyin: "ye", word: "海叶", emoji: "🍃", py: "hǎi yè",
-    desc: "整体认读音节，直接读“耶”。海叶鳗长得像片树叶。" },
+    desc: "整体认读音节，直接读“耶”。海叶鳗长得像片树叶。" ,
+        wiki: {"分类":"海龙科","栖息地":"海藻丛","食物":"小虾","体型":"20-30 厘米","趣味":"海叶鳗长得像片树叶，藏在海藻里隐身！"} },
   { pinyin: "yue", word: "海月水母", emoji: "🪼", py: "hǎi yuè shuǐ mǔ",
-    desc: "整体认读音节，直接读“约”。海月水母像把透明小伞。" },
+    desc: "整体认读音节，直接读“约”。海月水母像把透明小伞。" ,
+        wiki: {"分类":"洋须水母科","栖息地":"温带海域","食物":"浮游生物","体型":"直径 10-30 厘米","趣味":"海月水母 95% 是水，没有心脏和脑子！"} },
   { pinyin: "yuan", word: "鼋鱼", emoji: "🐢", py: "yuán yú",
-    desc: "整体认读音节，直接读“冤”。鼋是一种大大的水龟。" },
+    desc: "整体认读音节，直接读“冤”。鼋是一种大大的水龟。" ,
+        wiki: {"分类":"鳖科","栖息地":"河流湖泊","食物":"鱼、虾","体型":"30-100 厘米","趣味":"鼋是最大的淡水龟，能长到 1 米多！"} },
   { pinyin: "yin", word: "银鱼", emoji: "🐟", py: "yín yú",
-    desc: "整体认读音节，直接读“音”。银鱼透明闪闪发亮。" },
+    desc: "整体认读音节，直接读“音”。银鱼透明闪闪发亮。" ,
+        wiki: {"分类":"银鱼科","栖息地":"近海与淡水","食物":"浮游生物","体型":"7-10 厘米","趣味":"银鱼通体透明，连骨头都是软的！"} },
   { pinyin: "yun", word: "海云贝", emoji: "☁️", py: "hǎi yún bèi",
-    desc: "整体认读音节，直接读“晕”。像云朵一样软软的贝。" },
+    desc: "整体认读音节，直接读“晕”。像云朵一样软软的贝。" ,
+        wiki: {"分类":"软体动物","栖息地":"温暖海域","食物":"浮游生物","体型":"3-6 厘米","趣味":"海云贝壳上花纹像云朵，每只都不同！"} },
   { pinyin: "ying", word: "海鹰", emoji: "🦅", py: "hǎi yīng",
-    desc: "整体认读音节，直接读“鹰”。海鹰从天上扑下来抓鱼。" },
+    desc: "整体认读音节，直接读“鹰”。海鹰从天上扑下来抓鱼。" ,
+        wiki: {"分类":"鹰科","栖息地":"海边","食物":"鱼、水鸟","体型":"60-90 厘米","趣味":"海鹰抓到鱼后倒着飞，防止被别的鸟抢！"} },
 ];
 
 // 每类更多例词（用于详情页 chips）
@@ -230,68 +293,148 @@ const CATEGORIES = {
    每个动物都关联一个拼音，便于联想学习
    ============================================================ */
 
-// 南极北极动物（12个）
+// 南极北极动物（16个）
 const POLAR_ANIMALS = [
-  { pinyin: "q", word: "企鹅", emoji: "🐧", py: "qǐ é", desc: "企鹅穿着黑白小西装，摇摇晃晃走路，是南极的小绅士。" },
-  { pinyin: "x", word: "海象", emoji: "🦭", py: "hǎi xiàng", desc: "海象长着两根长长的牙，胡子翘翘的，住在北极冰上。" },
-  { pinyin: "b", word: "北极熊", emoji: "🐻‍❄️", py: "běi jí xióng", desc: "北极熊是白色大熊，最爱在冰上抓海豹。" },
-  { pinyin: "h", word: "海豹", emoji: "🦭", py: "hǎi bào", desc: "海豹圆滚滚的，会在冰上滚来滚去。" },
-  { pinyin: "x", word: "雪鸮", emoji: "🦉", py: "xuě xiāo", desc: "雪鸮是白色的猫头鹰，雪地里最会捉老鼠。" },
-  { pinyin: "n", word: "海鹦", emoji: "🐦", py: "hǎi yīng", desc: "海鹦嘴巴又大又红，像叼着彩色小铲子。" },
-  { pinyin: "l", word: "旅鼠", emoji: "🐭", py: "lǚ shǔ", desc: "旅鼠小小只，是雪鸮和北极狐最爱吃的点心。" },
-  { pinyin: "h", word: "北极狐", emoji: "🦊", py: "běi jí hú", desc: "北极狐冬天毛白白的，藏在雪里谁也找不到。" },
-  { pinyin: "j", word: "驯鹿", emoji: "🦌", py: "xùn lù", desc: "驯鹿头顶大角，传说中给圣诞老人拉雪橇。" },
-  { pinyin: "m", word: "麝牛", emoji: "🐂", py: "shè niú", desc: "麝牛毛长长的，北极风雪再大也不怕。" },
-  { pinyin: "w", word: "威德尔海豹", emoji: "🦭", py: "wēi dé ěr hǎi bào", desc: "威德尔海豹会用牙齿啃冰洞换气。" },
-  { pinyin: "x", word: "信天翁", emoji: "🕊️", py: "xìn tiān wēng", desc: "信天翁是会飞的大鸟，能张开翅膀两米多。" },
+  { pinyin: "q", word: "企鹅", emoji: "🐧", py: "qǐ é", desc: "企鹅穿着黑白小西装，摇摇晃晃走路，是南极的小绅士。",
+    wiki: { 分类: "鸟类", 栖息地: "南极", 食物: "鱼虾磷虾", 体型: "40-120 厘米", 趣味: "企鹅不会飞，但游泳超快，能潜到 500 米深！" } },
+  { pinyin: "x", word: "海象", emoji: "🦭", py: "hǎi xiàng", desc: "海象长着两根长长的牙，胡子翘翘的，住在北极冰上。",
+    wiki: { 分类: "鳍足类", 栖息地: "北极", 食物: "蛤蜊", 体型: "3 米", 趣味: "海象用牙挖出冰上的贝类，一天能吃几千只！" } },
+  { pinyin: "b", word: "北极熊", emoji: "🐻‍❄️", py: "běi jí xióng", desc: "北极熊是白色大熊，最爱在冰上抓海豹。",
+    wiki: { 分类: "熊科", 栖息地: "北极", 食物: "海豹", 体型: "2.5-3 米", 趣味: "北极熊的毛其实是透明的，皮肤是黑色的！" } },
+  { pinyin: "h", word: "海豹", emoji: "🦭", py: "hǎi bào", desc: "海豹圆滚滚的，会在冰上滚来滚去。",
+    wiki: { 分类: "鳍足类", 栖息地: "南北极", 食物: "鱼", 体型: "1.5-2 米", 趣味: "海豹宝宝毛是雪白的，2 周后换毛变深色。" } },
+  { pinyin: "x", word: "雪鸮", emoji: "🦉", py: "xuě xiāo", desc: "雪鸮是白色的猫头鹰，雪地里最会捉老鼠。",
+    wiki: { 分类: "鸮形目", 栖息地: "北极冻原", 食物: "旅鼠", 体型: "60 厘米", 趣味: "雪鸮白天也狩猎，因为北极夏天太阳不落山！" } },
+  { pinyin: "n", word: "海鹦", emoji: "🐦", py: "hǎi yīng", desc: "海鹦嘴巴又大又红，像叼着彩色小铲子。",
+    wiki: { 分类: "海雀科", 栖息地: "北极海域", 食物: "小鱼", 体型: "30 厘米", 趣味: "海鹦一次能叼 60 条小鱼，太厉害了！" } },
+  { pinyin: "l", word: "旅鼠", emoji: "🐭", py: "lǚ shǔ", desc: "旅鼠小小只，是雪鸮和北极狐最爱吃的点心。",
+    wiki: { 分类: "仓鼠科", 栖息地: "北极冻原", 食物: "苔藓", 体型: "12 厘米", 趣味: "旅鼠数量多了会大搬家，传说会跳海（其实不会）。" } },
+  { pinyin: "h", word: "北极狐", emoji: "🦊", py: "běi jí hú", desc: "北极狐冬天毛白白的，藏在雪里谁也找不到。",
+    wiki: { 分类: "犬科", 栖息地: "北极", 食物: "旅鼠、鸟蛋", 体型: "60 厘米", 趣味: "北极狐毛色随季节变：冬天白，夏天灰！" } },
+  { pinyin: "j", word: "驯鹿", emoji: "🦌", py: "xùn lù", desc: "驯鹿头顶大角，传说中给圣诞老人拉雪橇。",
+    wiki: { 分类: "鹿科", 栖息地: "北极冻原", 食物: "地衣", 体型: "1.8 米", 趣味: "驯鹿的鼻子会自动加热吸入的冷空气！" } },
+  { pinyin: "m", word: "麝牛", emoji: "🐂", py: "shè niú", desc: "麝牛毛长长的，北极风雪再大也不怕。",
+    wiki: { 分类: "牛科", 栖息地: "北极冻原", 食物: "草、苔藓", 体型: "2.3 米", 趣味: "遇到狼群，麝牛会围成圆圈把小牛护中间！" } },
+  { pinyin: "w", word: "威德尔海豹", emoji: "🦭", py: "wēi dé ěr hǎi bào", desc: "威德尔海豹会用牙齿啃冰洞换气。",
+    wiki: { 分类: "鳍足类", 栖息地: "南极", 食物: "鱼、乌贼", 体型: "3 米", 趣味: "能潜水 1 小时，是哺乳动物里的潜水冠军！" } },
+  { pinyin: "x", word: "信天翁", emoji: "🕊️", py: "xìn tiān wēng", desc: "信天翁是会飞的大鸟，能张开翅膀两米多。",
+    wiki: { 分类: "信天翁科", 栖息地: "南极海域", 食物: "鱼、乌贼", 体型: "翼展 3.5 米", 趣味: "信天翁可以滑翔几小时不扇一下翅膀！" } },
+  { pinyin: "y", word: "北极燕鸥", emoji: "🐦", py: "běi jí yàn ōu", desc: "北极燕鸥每年在南北极之间往返一次！",
+    wiki: { 分类: "鸥科", 栖息地: "全球海洋", 食物: "小鱼", 体型: "35 厘米", 趣味: "一辈子飞行距离=往返月球三次！" } },
+  { pinyin: "h", word: "哈氏跳鼠", emoji: "🐰", py: "hā shì tiào shǔ", desc: "哈氏跳鼠耳朵大大的，跳着走。",
+    wiki: { 分类: "鼠科", 栖息地: "北极", 食物: "种子", 体型: "15 厘米", 趣味: "它的耳朵比头还大，能听到很远的声音。" } },
+  { pinyin: "g", word: "格陵兰鲨", emoji: "🦈", py: "gé líng lán shā", desc: "格陵兰鲨住在深海，寿命最长能活 500 岁！",
+    wiki: { 分类: "鲨鱼", 栖息地: "北极深海", 食物: "鱼、海豹", 体型: "6 米", 趣味: "它是地球上最长寿的脊椎动物。" } },
+  { pinyin: "d", word: "独角鲸", emoji: "🐋", py: "dú jiǎo jīng", desc: "独角鲸头上有一根长牙，像海底独角兽。",
+    wiki: { 分类: "鲸目", 栖息地: "北极", 食物: "鱼、乌贼", 体型: "4 米", 趣味: "那根'角'其实是它的左牙，最长 3 米！" } },
 ];
 
-// 非洲动物（12个）
+// 非洲动物（16个）
 const AFRICA_ANIMALS = [
-  { pinyin: "sh", word: "狮子", emoji: "🦁", py: "shī zi", desc: "狮子是非洲大草原的百兽之王，公狮子有金色大鬃毛。" },
-  { pinyin: "d", word: "大象", emoji: "🐘", py: "dà xiàng", desc: "大象长鼻子甩来甩去，能喝水能摘树叶。" },
-  { pinyin: "ch", word: "长颈鹿", emoji: "🦒", py: "cháng jǐng lù", desc: "长颈鹿脖子高高的，能吃到最高的树叶。" },
-  { pinyin: "b", word: "斑马", emoji: "🦓", py: "bān mǎ", desc: "斑马穿着黑白条纹衣，每只花纹都不同。" },
-  { pinyin: "h", word: "河马", emoji: "🦛", py: "hé mǎ", desc: "河马嘴巴超大，泡在水里凉快。" },
-  { pinyin: "x", word: "犀牛", emoji: "🦏", py: "xī niú", desc: "犀牛头顶尖角，皮厚得像穿了铠甲。" },
-  { pinyin: "c", word: "猎豹", emoji: "🐆", py: "liè bào", desc: "猎豹是陆地上跑得最快的动物，比车还快！" },
-  { pinyin: "h", word: "鬣狗", emoji: "🐶", py: "liè gǒu", desc: "鬣狗爱成群结队，笑起来咯咯咯。" },
-  { pinyin: "h", word: "火烈鸟", emoji: "🦩", py: "huǒ liè niǎo", desc: "火烈鸟全身粉红色，单脚站着睡觉。" },
-  { pinyin: "y", word: "鸵鸟", emoji: "🦤", py: "tuó niǎo", desc: "鸵鸟是最大的鸟，不会飞但跑得飞快。" },
-  { pinyin: "c", word: "鳄鱼", emoji: "🐊", py: "è yú", desc: "鳄鱼藏在河里，张着大嘴等猎物。" },
-  { pinyin: "h", word: "狐獴", emoji: "🦡", py: "hú měng", desc: "狐獴站得直直的，像小哨兵一样放哨。" },
+  { pinyin: "sh", word: "狮子", emoji: "🦁", py: "shī zi", desc: "狮子是非洲大草原的百兽之王，公狮子有金色大鬃毛。",
+    wiki: { 分类: "猫科", 栖息地: "非洲草原", 食物: "斑马、羚羊", 体型: "2.5 米", 趣味: "狮子一天要睡 20 小时，是真正的大懒虫！" } },
+  { pinyin: "d", word: "大象", emoji: "🐘", py: "dà xiàng", desc: "大象长鼻子甩来甩去，能喝水能摘树叶。",
+    wiki: { 分类: "长鼻目", 栖息地: "非洲草原", 食物: "树叶、果实", 体型: "3.3 米", 趣味: "大象鼻子有 4 万块肌肉，比人全身肌肉还多！" } },
+  { pinyin: "ch", word: "长颈鹿", emoji: "🦒", py: "cháng jǐng lù", desc: "长颈鹿脖子高高的，能吃到最高的树叶。",
+    wiki: { 分类: "长颈鹿科", 栖息地: "非洲草原", 食物: "金合欢树叶", 体型: "5.5 米", 趣味: "长颈鹿舌头是紫色的，长达 50 厘米！" } },
+  { pinyin: "b", word: "斑马", emoji: "🦓", py: "bān mǎ", desc: "斑马穿着黑白条纹衣，每只花纹都不同。",
+    wiki: { 分类: "马科", 栖息地: "非洲草原", 食物: "草", 体型: "2.3 米", 趣味: "斑马条纹像指纹，没有两只完全相同！" } },
+  { pinyin: "h", word: "河马", emoji: "🦛", py: "hé mǎ", desc: "河马嘴巴超大，泡在水里凉快。",
+    wiki: { 分类: "河马科", 栖息地: "非洲河流", 食物: "草", 体型: "4 米", 趣味: "河马汗是粉红色的，像天然防晒霜！" } },
+  { pinyin: "x", word: "犀牛", emoji: "🦏", py: "xī niú", desc: "犀牛头顶尖角，皮厚得像穿了铠甲。",
+    wiki: { 分类: "犀科", 栖息地: "非洲草原", 食物: "草、树叶", 体型: "3.7 米", 趣味: "犀牛角其实是毛发结成的，不是骨头！" } },
+  { pinyin: "c", word: "猎豹", emoji: "🐆", py: "liè bào", desc: "猎豹是陆地上跑得最快的动物，比车还快！",
+    wiki: { 分类: "猫科", 栖息地: "非洲草原", 食物: "羚羊", 体型: "1.5 米", 趣味: "猎豹能跑到 120 km/h，但只能跑 30 秒！" } },
+  { pinyin: "h", word: "鬣狗", emoji: "🐶", py: "liè gǒu", desc: "鬣狗爱成群结队，笑起来咯咯咯。",
+    wiki: { 分类: "鬣狗科", 栖息地: "非洲草原", 食物: "腐肉", 体型: "1.3 米", 趣味: "鬣狗'笑声'是和同伴说话的方式！" } },
+  { pinyin: "h", word: "火烈鸟", emoji: "🦩", py: "huǒ liè niǎo", desc: "火烈鸟全身粉红色，单脚站着睡觉。",
+    wiki: { 分类: "红鹳科", 栖息地: "非洲盐湖", 食物: "虾、藻类", 体型: "1.2 米", 趣味: "火烈鸟粉红色来自它吃的虾红素！" } },
+  { pinyin: "y", word: "鸵鸟", emoji: "🦤", py: "tuó niǎo", desc: "鸵鸟是最大的鸟，不会飞但跑得飞快。",
+    wiki: { 分类: "鸵鸟科", 栖息地: "非洲草原", 食物: "植物、昆虫", 体型: "2.5 米", 趣味: "鸵鸟蛋是最大的蛋，一颗有 1.5 公斤！" } },
+  { pinyin: "c", word: "鳄鱼", emoji: "🐊", py: "è yú", desc: "鳄鱼藏在河里，张着大嘴等猎物。",
+    wiki: { 分类: "鳄目", 栖息地: "非洲河流", 食物: "鱼、斑马", 体型: "5 米", 趣味: "鳄鱼妈妈会温柔地含着宝宝过河！" } },
+  { pinyin: "h", word: "狐獴", emoji: "🦡", py: "hú měng", desc: "狐獴站得直直的，像小哨兵一样放哨。",
+    wiki: { 分类: "獴科", 栖息地: "非洲沙漠", 食物: "虫子、蝎子", 体型: "30 厘米", 趣味: "狐獴能吃蝎子，对蝎毒免疫！" } },
+  { pinyin: "h", word: "黑猩猩", emoji: "🐵", py: "hēi xīng xīng", desc: "黑猩猩最聪明，会用树枝钓白蚁吃。",
+    wiki: { 分类: "人猿科", 栖息地: "非洲森林", 食物: "果实、白蚁", 体型: "1.5 米", 趣味: "黑猩猩会做工具，和我们人类是近亲！" } },
+  { pinyin: "d", word: "大猩猩", emoji: "🦍", py: "dà xīng xīng", desc: "大猩猩是最大的猿，银背大哥最威风。",
+    wiki: { 分类: "人猿科", 栖息地: "非洲森林", 食物: "树叶", 体型: "1.8 米", 趣味: "大猩猩看起来凶，其实很温柔！" } },
+  { pinyin: "m", word: "蜜獾", emoji: "🦡", py: "mì huān", desc: "蜜獾胆子超大，连毒蛇都不怕！",
+    wiki: { 分类: "鼬科", 栖息地: "非洲草原", 食物: "蛇、蜂蜜", 体型: "70 厘米", 趣味: "蜜獾被蛇咬睡一觉就好，太神奇了！" } },
+  { pinyin: "w", word: "疣猪", emoji: "🐗", py: "yóu zhū", desc: "疣猪跑起来尾巴翘得像天线。",
+    wiki: { 分类: "猪科", 栖息地: "非洲草原", 食物: "草、根茎", 体型: "1.5 米", 趣味: "疣猪宝宝跑步尾巴竖起来，妈妈好跟踪！" } },
 ];
 
-// 中国动物（12个）
+// 中国动物（16个）
 const CHINA_ANIMALS = [
-  { pinyin: "x", word: "熊猫", emoji: "🐼", py: "xióng māo", desc: "大熊猫黑白相间，爱吃竹子，是国宝！" },
-  { pinyin: "j", word: "金丝猴", emoji: "🐒", py: "jīn sī hóu", desc: "金丝猴一身金毛，住在高山森林里。" },
-  { pinyin: "h", word: "东北虎", emoji: "🐯", py: "dōng běi hǔ", desc: "东北虎是最大的猫科动物，住在东北森林。" },
-  { pinyin: "d", word: "丹顶鹤", emoji: "🦩", py: "dān dǐng hè", desc: "丹顶鹤头顶一点红，跳起舞来真好看。" },
-  { pinyin: "z", word: "朱鹮", emoji: "🐦", py: "zhū huán", desc: "朱鹮粉红如霞，差点消失又被救回来。" },
-  { pinyin: "y", word: "扬子鳄", emoji: "🐊", py: "yáng zǐ è", desc: "扬子鳄是中国特有，比恐龙还古老。" },
-  { pinyin: "l", word: "羚牛", emoji: "🐂", py: "líng niú", desc: "羚牛角弯弯的，住在秦岭大山里。" },
-  { pinyin: "z", word: "藏羚羊", emoji: "🐐", py: "zàng líng yáng", desc: "藏羚羊跑得飞快，住青藏高原。" },
-  { pinyin: "b", word: "白鳍豚", emoji: "🐬", py: "bái qí tún", desc: "白鳍豚住在长江，被称为水中大熊猫。" },
-  { pinyin: "h", word: "红腹锦鸡", emoji: "🐔", py: "hóng fù jǐn jī", desc: "红腹锦鸡七彩羽毛，像小凤凰。" },
-  { pinyin: "m", word: "麋鹿", emoji: "🦌", py: "mí lù", desc: "麋鹿叫四不像，角像鹿又不是鹿。" },
-  { pinyin: "y", word: "岩羊", emoji: "🐏", py: "yán yáng", desc: "岩羊能在悬崖上跳来跳去，超厉害。" },
+  { pinyin: "x", word: "熊猫", emoji: "🐼", py: "xióng māo", desc: "大熊猫黑白相间，爱吃竹子，是国宝！",
+    wiki: { 分类: "熊科", 栖息地: "中国四川", 食物: "竹子", 体型: "1.8 米", 趣味: "熊猫一天要吃 12 公斤竹子，拉粑粑 40 次！" } },
+  { pinyin: "j", word: "金丝猴", emoji: "🐒", py: "jīn sī hóu", desc: "金丝猴一身金毛，住在高山森林里。",
+    wiki: { 分类: "猴科", 栖息地: "中国西南", 食物: "树叶、果实", 体型: "70 厘米", 趣味: "金丝猴一家互相帮忙带宝宝，超有爱！" } },
+  { pinyin: "h", word: "东北虎", emoji: "🐯", py: "dōng běi hǔ", desc: "东北虎是最大的猫科动物，住在东北森林。",
+    wiki: { 分类: "猫科", 栖息地: "东北森林", 食物: "野猪、鹿", 体型: "3 米", 趣味: "东北虎一跃能跳 10 米远！" } },
+  { pinyin: "d", word: "丹顶鹤", emoji: "🦩", py: "dān dǐng hè", desc: "丹顶鹤头顶一点红，跳起舞来真好看。",
+    wiki: { 分类: "鹤科", 栖息地: "中国湿地", 食物: "鱼、昆虫", 体型: "1.5 米", 趣味: "丹顶鹤是一夫一妻，一辈子不分开！" } },
+  { pinyin: "z", word: "朱鹮", emoji: "🐦", py: "zhū huán", desc: "朱鹮粉红如霞，差点消失又被救回来。",
+    wiki: { 分类: "鹮科", 栖息地: "陕西", 食物: "鱼、螺", 体型: "80 厘米", 趣味: "1981 年只剩 7 只，现在有 5000 多只！" } },
+  { pinyin: "y", word: "扬子鳄", emoji: "🐊", py: "yáng zǐ è", desc: "扬子鳄是中国特有，比恐龙还古老。",
+    wiki: { 分类: "鳄目", 栖息地: "长江流域", 食物: "鱼、螺", 体型: "2 米", 趣味: "扬子鳄会打洞冬眠 6 个月！" } },
+  { pinyin: "l", word: "羚牛", emoji: "🐂", py: "líng niú", desc: "羚牛角弯弯的，住在秦岭大山里。",
+    wiki: { 分类: "牛科", 栖息地: "秦岭", 食物: "草", 体型: "2 米", 趣味: "羚牛看起来胖，其实在悬崖上跑得飞快！" } },
+  { pinyin: "z", word: "藏羚羊", emoji: "🐐", py: "zàng líng yáng", desc: "藏羚羊跑得飞快，住青藏高原。",
+    wiki: { 分类: "牛科", 栖息地: "青藏高原", 食物: "草", 体型: "1.3 米", 趣味: "藏羚羊迁徙几百公里生宝宝！" } },
+  { pinyin: "b", word: "白鳍豚", emoji: "🐬", py: "bái qí tún", desc: "白鳍豚住在长江，被称为水中大熊猫。",
+    wiki: { 分类: "淡水豚", 栖息地: "长江", 食物: "鱼", 体型: "2.5 米", 趣味: "白鳍豚眼睛几乎看不见，靠回声定位！" } },
+  { pinyin: "h", word: "红腹锦鸡", emoji: "🐔", py: "hóng fù jǐn jī", desc: "红腹锦鸡七彩羽毛，像小凤凰。",
+    wiki: { 分类: "雉科", 栖息地: "中国山林", 食物: "种子、昆虫", 体型: "1 米", 趣味: "红腹锦鸡被认为是凤凰的原型！" } },
+  { pinyin: "m", word: "麋鹿", emoji: "🦌", py: "mí lù", desc: "麋鹿叫四不像，角像鹿又不是鹿。",
+    wiki: { 分类: "鹿科", 栖息地: "中国湿地", 食物: "草", 体型: "1.5 米", 趣味: "麋鹿在中国消失又回归，是传奇动物！" } },
+  { pinyin: "y", word: "岩羊", emoji: "🐏", py: "yán yáng", desc: "岩羊能在悬崖上跳来跳去，超厉害。",
+    wiki: { 分类: "牛科", 栖息地: "青藏高原", 食物: "草", 体型: "1.3 米", 趣味: "岩羊能在 60 度的陡坡上稳稳走！" } },
+  { pinyin: "h", word: "华南虎", emoji: "🐅", py: "huá nán hǔ", desc: "华南虎是中国特有的虎，野外很难见到了。",
+    wiki: { 分类: "猫科", 栖息地: "华南森林", 食物: "野猪、鹿", 体型: "2.5 米", 趣味: "现在野外可能已经没有华南虎了！" } },
+  { pinyin: "z", word: "藏狐", emoji: "🦊", py: "zàng hú", desc: "藏狐方方的脸，表情总是一脸严肃。",
+    wiki: { 分类: "犬科", 栖息地: "青藏高原", 食物: "鼠兔", 体型: "60 厘米", 趣味: "藏狐的方脸成了网络表情包明星！" } },
+  { pinyin: "x", word: "雪豹", emoji: "🐆", py: "xuě bào", desc: "雪豹是雪山之王，毛色灰白带斑点。",
+    wiki: { 分类: "猫科", 栖息地: "青藏高原", 食物: "岩羊", 体型: "1.3 米", 趣味: "雪豹尾巴超长，能当围巾保暖！" } },
+  { pinyin: "d", word: "大鲵", emoji: "🦎", py: "dà ní", desc: "大鲵叫娃娃鱼，叫声像小婴儿哭。",
+    wiki: { 分类: "两栖类", 栖息地: "中国山溪", 食物: "鱼、虫", 体型: "1 米", 趣味: "大鲵是从恐龙时代活下来的活化石！" } },
 ];
 
-// 澳洲动物（12个）
+// 澳洲动物（16个）
 const OCEANIA_ANIMALS = [
-  { pinyin: "d", word: "袋鼠", emoji: "🦘", py: "dài shǔ", desc: "袋鼠后腿超有力，宝宝在妈妈袋子里长大。" },
-  { pinyin: "k", word: "考拉", emoji: "🐨", py: "kǎo lā", desc: "考拉爱抱树睡大觉，只吃桉树叶。" },
-  { pinyin: "e", word: "鸸鹋", emoji: "🦤", py: "ér miáo", desc: "鸸鹋是大鸟不会飞，跑得飞快。" },
-  { pinyin: "y", word: "鸭嘴兽", emoji: "🦦", py: "yā zuǐ shòu", desc: "鸭嘴兽嘴巴像鸭子，会生蛋却是哺乳动物。" },
-  { pinyin: "q", word: "袋熊", emoji: "🐻", py: "dài xióng", desc: "袋熊拉的便便是方块形，超神奇！" },
-  { pinyin: "w", word: "袋鼬", emoji: "🐭", py: "dài qú", desc: "袋鼬小小只，是澳洲的小猎手。" },
-  { pinyin: "w", word: "袋狼", emoji: "🐺", py: "dài láng", desc: "袋狼背上有条纹，可惜已经灭绝了。" },
-  { pinyin: "n", word: "南乔木鸟", emoji: "🦜", py: "nán qiáo mù niǎo", desc: "南乔木鸟色彩鲜艳，会学人说话。" },
-  { pinyin: "j", word: "几维鸟", emoji: "🐦", py: "jǐ wéi niǎo", desc: "几维鸟不会飞，蛋比身体还大！" },
-  { pinyin: "d", word: "丁哥犬", emoji: "🐕", py: "dīng gē quǎn", desc: "丁哥犬是野生狗，会嗷嗷叫。" },
-  { pinyin: "x", word: "笑翠鸟", emoji: "🐦", py: "xiào cuì niǎo", desc: "笑翠鸟叫声像人的笑声，哈哈哈。" },
-  { pinyin: "p", word: "袋貂", emoji: "🐿️", py: "dài diāo", desc: "袋貂大眼睛，夜里最精神。" },
+  { pinyin: "d", word: "袋鼠", emoji: "🦘", py: "dài shǔ", desc: "袋鼠后腿超有力，宝宝在妈妈袋子里长大。",
+    wiki: { 分类: "袋鼠科", 栖息地: "澳洲草原", 食物: "草", 体型: "2 米", 趣味: "袋鼠宝宝出生只有花生米大！" } },
+  { pinyin: "k", word: "考拉", emoji: "🐨", py: "kǎo lā", desc: "考拉爱抱树睡大觉，只吃桉树叶。",
+    wiki: { 分类: "树袋熊科", 栖息地: "澳洲森林", 食物: "桉树叶", 体型: "80 厘米", 趣味: "考拉一天睡 22 小时，比狮子还懒！" } },
+  { pinyin: "e", word: "鸸鹋", emoji: "🦤", py: "ér miáo", desc: "鸸鹋是大鸟不会飞，跑得飞快。",
+    wiki: { 分类: "鸸鹋科", 栖息地: "澳洲草原", 食物: "种子、昆虫", 体型: "1.9 米", 趣味: "鸸鹋和鸵鸟比赛跑，能跑 50 km/h！" } },
+  { pinyin: "y", word: "鸭嘴兽", emoji: "🦦", py: "yā zuǐ shòu", desc: "鸭嘴兽嘴巴像鸭子，会生蛋却是哺乳动物。",
+    wiki: { 分类: "单孔目", 栖息地: "澳洲河流", 食物: "虫、虾", 体型: "50 厘米", 趣味: "鸭嘴兽是少数会下蛋的哺乳动物！" } },
+  { pinyin: "q", word: "袋熊", emoji: "🐻", py: "dài xióng", desc: "袋熊拉的便便是方块形，超神奇！",
+    wiki: { 分类: "袋熊科", 栖息地: "澳洲森林", 食物: "草、根", 体型: "1 米", 趣味: "袋熊便便是方的，不会滚走，用来标记地盘！" } },
+  { pinyin: "w", word: "袋鼬", emoji: "🐭", py: "dài qú", desc: "袋鼬小小只，是澳洲的小猎手。",
+    wiki: { 分类: "袋鼬科", 栖息地: "澳洲森林", 食物: "虫、小动物", 体型: "30 厘米", 趣味: "袋鼬宝宝比米粒还小！" } },
+  { pinyin: "w", word: "袋狼", emoji: "🐺", py: "dài láng", desc: "袋狼背上有条纹，可惜已经灭绝了。",
+    wiki: { 分类: "袋狼科", 栖息地: "塔斯马尼亚", 食物: "小动物", 体型: "1.5 米", 趣味: "袋狼育儿袋朝后开，宝宝从屁股钻进去！" } },
+  { pinyin: "n", word: "南乔木鸟", emoji: "🦜", py: "nán qiáo mù niǎo", desc: "南乔木鸟色彩鲜艳，会学人说话。",
+    wiki: { 分类: "鹦鹉科", 栖息地: "澳洲森林", 食物: "种子、果实", 体型: "40 厘米", 趣味: "鹦鹉会学人话，但不懂意思！" } },
+  { pinyin: "j", word: "几维鸟", emoji: "🐦", py: "jǐ wéi niǎo", desc: "几维鸟不会飞，蛋比身体还大！",
+    wiki: { 分类: "无翼鸟科", 栖息地: "新西兰", 食物: "虫", 体型: "40 厘米", 趣味: "几维鸟蛋占身体 1/5，相当于人生 4 岁小孩！" } },
+  { pinyin: "d", word: "丁哥犬", emoji: "🐕", py: "dīng gē quǎn", desc: "丁哥犬是野生狗，会嗷嗷叫。",
+    wiki: { 分类: "犬科", 栖息地: "澳洲荒野", 食物: "小动物", 体型: "1 米", 趣味: "丁哥犬不会汪汪叫，只会嚎叫！" } },
+  { pinyin: "x", word: "笑翠鸟", emoji: "🐦", py: "xiào cuì niǎo", desc: "笑翠鸟叫声像人的笑声，哈哈哈。",
+    wiki: { 分类: "翠鸟科", 栖息地: "澳洲森林", 食物: "虫、蜥蜴", 体型: "45 厘米", 趣味: "笑翠鸟叫声像在哈哈大笑，是澳洲代表声音！" } },
+  { pinyin: "p", word: "袋貂", emoji: "🐿️", py: "dài diāo", desc: "袋貂大眼睛，夜里最精神。",
+    wiki: { 分类: "袋貂科", 栖息地: "澳洲森林", 食物: "树叶", 体型: "40 厘米", 趣味: "袋貂宝宝要在妈妈袋子里待 6 个月！" } },
+  { pinyin: "j", word: "棘蜥", emoji: "🦎", py: "jí yì", desc: "棘蜥浑身是刺，专门吃蚂蚁。",
+    wiki: { 分类: "蜥蜴", 栖息地: "澳洲沙漠", 食物: "蚂蚁", 体型: "20 厘米", 趣味: "棘蜥皮肤能吸水，露水会自动流到嘴里！" } },
+  { pinyin: "q", word: "琴鸟", emoji: "🐦", py: "qín niǎo", desc: "琴鸟尾巴像古琴，是模仿大师。",
+    wiki: { 分类: "琴鸟科", 栖息地: "澳洲森林", 食物: "虫", 体型: "1 米", 趣味: "琴鸟能模仿电锯、相机快门、汽车喇叭声！" } },
+  { pinyin: "y", word: "针鼹", emoji: "🦔", py: "zhēn yǐ", desc: "针鼹像刺猬，也是会生蛋的哺乳动物。",
+    wiki: { 分类: "单孔目", 栖息地: "澳洲森林", 食物: "蚂蚁、白蚁", 体型: "40 厘米", 趣味: "针鼹和鸭嘴兽是亲戚，都会下蛋！" } },
+  { pinyin: "m", word: "蜜袋鼯", emoji: "🐿️", py: "mì dài wú", desc: "蜜袋鼯会滑翔，喜欢甜食。",
+    wiki: { 分类: "袋鼯科", 栖息地: "澳洲森林", 食物: "花蜜、果实", 体型: "30 厘米", 趣味: "蜜袋鼯能滑翔 50 米，是空中小精灵！" } },
 ];
 
 // 主题元数据
@@ -302,6 +445,307 @@ const THEMES = {
   china:    { title: "中国动物", tip: "熊猫、金丝猴、东北虎…国宝！", data: CHINA_ANIMALS },
   oceania:  { title: "澳洲动物", tip: "袋鼠、考拉、鸭嘴兽…神奇的澳洲！", data: OCEANIA_ANIMALS },
 };
+
+/* ============================================================
+   主题 BGM 系统（Web Audio API 实时合成环境音）
+   - 5 个主题各有循环环境音
+   - 进入主题列表页自动播放，离开停止
+   ============================================================ */
+let bgmCtx = null;
+let bgmNodes = [];     // 当前 BGM 的所有活跃节点
+let bgmRunning = false;
+let currentTheme = null;
+
+function getBgmCtx() {
+  if (!bgmCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) bgmCtx = new AC();
+  }
+  if (bgmCtx && bgmCtx.state === "suspended") bgmCtx.resume();
+  return bgmCtx;
+}
+
+function stopBgm() {
+  bgmNodes.forEach(n => {
+    try { n.stop?.(); } catch {}
+    try { n.disconnect?.(); } catch {}
+  });
+  bgmNodes = [];
+  bgmRunning = false;
+  currentTheme = null;
+  const btn = document.getElementById("bgmBtn");
+  if (btn) {
+    btn.textContent = "🎵 播放主题音乐";
+    btn.classList.remove("playing");
+  }
+}
+
+/* 通用：创建白噪声节点（用于海浪、风声） */
+function makeNoiseBuffer(ctx, duration = 2) {
+  const buf = ctx.createBuffer(1, ctx.sampleRate * duration, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  return buf;
+}
+
+/* —— 海洋 BGM：海浪声 + 偶尔的海豚音 —— */
+function startOceanBgm() {
+  const ctx = getBgmCtx();
+  if (!ctx) return;
+  stopBgm();
+  currentTheme = "ocean";
+
+  // 白噪声 → 低通滤波 → LFO 调制音量（模拟海浪起伏）
+  const noise = ctx.createBufferSource();
+  noise.buffer = makeNoiseBuffer(ctx, 3);
+  noise.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = 500;
+  const gain = ctx.createGain();
+  gain.gain.value = 0.08;
+  // LFO 调制音量，模拟海浪
+  const lfo = ctx.createOscillator();
+  lfo.frequency.value = 0.15;
+  const lfoGain = ctx.createGain();
+  lfoGain.gain.value = 0.06;
+  lfo.connect(lfoGain).connect(gain.gain);
+  noise.connect(filter).connect(gain).connect(ctx.destination);
+  noise.start(); lfo.start();
+  bgmNodes.push(noise, filter, gain, lfo, lfoGain);
+
+  // 偶尔的海豚音
+  const scheduleDolphin = () => {
+    if (!bgmRunning || currentTheme !== "ocean") return;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    const startFreq = 800 + Math.random() * 400;
+    osc.frequency.setValueAtTime(startFreq, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(startFreq * 1.8, ctx.currentTime + 0.3);
+    osc.frequency.exponentialRampToValueAtTime(startFreq * 0.9, ctx.currentTime + 0.6);
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+    osc.connect(g).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.7);
+    setTimeout(scheduleDolphin, 3000 + Math.random() * 5000);
+  };
+  setTimeout(scheduleDolphin, 2000);
+}
+
+/* —— 极地 BGM：风雪呼啸 —— */
+function startPolarBgm() {
+  const ctx = getBgmCtx();
+  if (!ctx) return;
+  stopBgm();
+  currentTheme = "polar";
+
+  // 白噪声 → 带通滤波 → 慢速音量调制（风声）
+  const noise = ctx.createBufferSource();
+  noise.buffer = makeNoiseBuffer(ctx, 3);
+  noise.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.value = 800;
+  filter.Q.value = 0.5;
+  const gain = ctx.createGain();
+  gain.gain.value = 0.05;
+  // 风的呼啸感：频率缓慢漂移
+  const lfo = ctx.createOscillator();
+  lfo.frequency.value = 0.08;
+  const lfoGain = ctx.createGain();
+  lfoGain.gain.value = 400;
+  lfo.connect(lfoGain).connect(filter.frequency);
+  noise.connect(filter).connect(gain).connect(ctx.destination);
+  noise.start(); lfo.start();
+  bgmNodes.push(noise, filter, gain, lfo, lfoGain);
+
+  // 偶尔的冰裂声
+  const scheduleCrack = () => {
+    if (!bgmRunning || currentTheme !== "polar") return;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(120 + Math.random() * 100, ctx.currentTime);
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(0.04, ctx.currentTime + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    osc.connect(g).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.3);
+    setTimeout(scheduleCrack, 4000 + Math.random() * 6000);
+  };
+  setTimeout(scheduleCrack, 3000);
+}
+
+/* —— 非洲 BGM：低音鼓节奏 —— */
+function startAfricaBgm() {
+  const ctx = getBgmCtx();
+  if (!ctx) return;
+  stopBgm();
+  currentTheme = "africa";
+
+  // 节拍：120 BPM，每拍 0.5 秒
+  const playDrum = (time, freq = 100, vol = 0.3) => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, time);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.5, time + 0.1);
+    g.gain.setValueAtTime(0, time);
+    g.gain.linearRampToValueAtTime(vol, time + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.001, time + 0.2);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 0.2);
+  };
+  // 高音鼓
+  const playHighDrum = (time) => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(220, time);
+    g.gain.setValueAtTime(0, time);
+    g.gain.linearRampToValueAtTime(0.15, time + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 0.15);
+  };
+
+  let beat = 0;
+  const loop = () => {
+    if (!bgmRunning || currentTheme !== "africa") return;
+    const t = ctx.currentTime + 0.05;
+    // 经典非洲节奏：低-低-高-低-高
+    playDrum(t, 100, 0.3);           // 1
+    playDrum(t + 0.25, 100, 0.2);    // 1.5
+    playHighDrum(t + 0.5);            // 2
+    playDrum(t + 0.75, 120, 0.25);   // 2.5
+    playHighDrum(t + 1.0);            // 3
+    playDrum(t + 1.25, 100, 0.3);    // 3.5
+    playDrum(t + 1.5, 100, 0.2);      // 4
+    playHighDrum(t + 1.75);           // 4.5
+    setTimeout(loop, 2000);
+  };
+  loop();
+}
+
+/* —— 中国 BGM：五声音阶古琴音 —— */
+function startChinaBgm() {
+  const ctx = getBgmCtx();
+  if (!ctx) return;
+  stopBgm();
+  currentTheme = "china";
+
+  // 五声音阶：宫商角徵羽
+  const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
+  const playNote = (freq, time, dur = 1.2) => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0, time);
+    g.gain.linearRampToValueAtTime(0.12, time + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, time + dur);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + dur);
+  };
+
+  let i = 0;
+  const loop = () => {
+    if (!bgmRunning || currentTheme !== "china") return;
+    const t = ctx.currentTime + 0.05;
+    // 随机播放五声音阶的几个音
+    const notes = 2 + Math.floor(Math.random() * 3);
+    for (let k = 0; k < notes; k++) {
+      playNote(scale[Math.floor(Math.random() * scale.length)], t + k * 0.6, 1.5);
+    }
+    setTimeout(loop, 1800 + notes * 600);
+  };
+  loop();
+}
+
+/* —— 澳洲 BGM：迪吉里杜管低音 + 鸟叫 —— */
+function startOceaniaBgm() {
+  const ctx = getBgmCtx();
+  if (!ctx) return;
+  stopBgm();
+  currentTheme = "oceania";
+
+  // 迪吉里杜管：低频持续音 + 轻微调制
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = "sawtooth";
+  osc.frequency.value = 70;
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = 400;
+  g.gain.value = 0.04;
+  // 缓慢频率漂移
+  const lfo = ctx.createOscillator();
+  lfo.frequency.value = 0.3;
+  const lfoGain = ctx.createGain();
+  lfoGain.gain.value = 5;
+  lfo.connect(lfoGain).connect(osc.frequency);
+  osc.connect(filter).connect(g).connect(ctx.destination);
+  osc.start(); lfo.start();
+  bgmNodes.push(osc, g, filter, lfo, lfoGain);
+
+  // 偶尔的笑翠鸟笑声
+  const scheduleKookaburra = () => {
+    if (!bgmRunning || currentTheme !== "oceania") return;
+    for (let k = 0; k < 4; k++) {
+      setTimeout(() => {
+        if (!bgmRunning) return;
+        const o = ctx.createOscillator();
+        const gg = ctx.createGain();
+        o.type = "square";
+        o.frequency.setValueAtTime(600 + Math.random() * 300, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(400, ctx.currentTime + 0.1);
+        gg.gain.setValueAtTime(0, ctx.currentTime);
+        gg.gain.linearRampToValueAtTime(0.05, ctx.currentTime + 0.02);
+        gg.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+        o.connect(gg).connect(ctx.destination);
+        o.start();
+        o.stop(ctx.currentTime + 0.15);
+      }, k * 200);
+    }
+    setTimeout(scheduleKookaburra, 5000 + Math.random() * 5000);
+  };
+  setTimeout(scheduleKookaburra, 2500);
+}
+
+const THEME_BGM = {
+  ocean: startOceanBgm,
+  polar: startPolarBgm,
+  africa: startAfricaBgm,
+  china: startChinaBgm,
+  oceania: startOceaniaBgm,
+};
+
+function startThemeBgm(themeKey) {
+  const fn = THEME_BGM[themeKey];
+  if (!fn) return;
+  bgmRunning = true;
+  fn();
+  const btn = document.getElementById("bgmBtn");
+  if (btn) {
+    btn.textContent = "⏸ 停止主题音乐";
+    btn.classList.add("playing");
+  }
+}
+
+function toggleBgm() {
+  if (bgmRunning) {
+    stopBgm();
+  } else if (currentTheme) {
+    startThemeBgm(currentTheme);
+  }
+}
 
 /* ============================================================
    语音播放（修复版）
@@ -733,14 +1177,31 @@ function renderList(cat) {
   currentCat = cat;
   // 兼容拼音分类（CATEGORIES）和动物主题（THEMES）
   let meta = CATEGORIES[cat];
+  let isTheme = false;
+  let themeKey = null;
   if (!meta && cat.startsWith("theme-")) {
-    const key = cat.slice(6);
-    meta = THEMES[key];
+    themeKey = cat.slice(6);
+    meta = THEMES[themeKey];
+    isTheme = true;
   }
   if (!meta) return;
   topTitle.textContent = `${meta.title}`;
   document.getElementById("listTitle").textContent = meta.title;
   document.getElementById("listTip").textContent = meta.tip;
+
+  // 主题页：显示 BGM 控件并启动
+  const bgmBar = document.getElementById("bgmBar");
+  if (bgmBar) {
+    if (isTheme) {
+      bgmBar.hidden = false;
+      // 启动主题 BGM
+      setTimeout(() => startThemeBgm(themeKey), 200);
+    } else {
+      bgmBar.hidden = true;
+      stopBgm();
+    }
+  }
+
   const grid = document.getElementById("pinyinGrid");
   grid.innerHTML = "";
   meta.data.forEach((item, idx) => {
@@ -799,6 +1260,23 @@ function renderDetail(cat, idx) {
     `<span class="ex-chip" data-text="${e}">${e}</span>`
   ).join("");
 
+  // 动物小百科（如果该动物有 wiki 字段）
+  let wikiHtml = "";
+  if (item.wiki) {
+    wikiHtml = `
+      <div class="dc-wiki">
+        <div class="wiki-title">📚 动物小百科</div>
+        <div class="wiki-grid">
+          <div class="wiki-item"><span class="wiki-label">🏷️ 分类</span><span class="wiki-value">${item.wiki.分类}</span></div>
+          <div class="wiki-item"><span class="wiki-label">📍 栖息地</span><span class="wiki-value">${item.wiki.栖息地}</span></div>
+          <div class="wiki-item"><span class="wiki-label">🍴 食物</span><span class="wiki-value">${item.wiki.食物}</span></div>
+          <div class="wiki-item"><span class="wiki-label">📏 体型</span><span class="wiki-value">${item.wiki.体型}</span></div>
+        </div>
+        <div class="wiki-fun">💡 ${item.wiki.趣味}</div>
+      </div>
+    `;
+  }
+
   document.getElementById("detailCard").innerHTML = `
     <span class="dc-badge">${meta.title} · 第 ${idx + 1} / ${meta.data.length} 个</span>
     <div class="dc-pinyin">${item.pinyin}</div>
@@ -812,6 +1290,7 @@ function renderDetail(cat, idx) {
       <button class="btn btn-next" data-act="next">下一个 ➡</button>
     </div>
     <div class="dc-examples">${exHtml}</div>
+    ${wikiHtml}
   `;
 
   // 切换时随机换一句乐乐台词
