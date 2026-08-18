@@ -855,7 +855,7 @@ function speakExample(text) {
 }
 
 /* ============================================================
-   乐乐唱歌系统 — Web Audio API 合成世界名曲
+   甜甜唱歌系统 — Web Audio API 合成世界名曲
    ============================================================ */
 let audioCtx = null;
 function getAudio() {
@@ -988,7 +988,7 @@ async function playSong(song, opts = {}) {
   let t = ctx.currentTime + 0.05;
   const tempo = opts.tempo || 0.42;
 
-  // 唱歌时让乐乐嘴巴动
+  // 唱歌时让甜甜嘴巴动
   const leleMouth = document.querySelector(opts.mouthSelector || ".game-lele");
   if (leleMouth) leleMouth.classList.add("singing");
 
@@ -1021,9 +1021,9 @@ const ACHIEVEMENTS = [
   { id: "perfect_10", icon: "🔥", title: "全连胜", desc: "连续 10 题全对", check: s => s.maxStreak >= 10 },
   { id: "play_5_rounds", icon: "🎮", title: "乐此不疲", desc: "玩了 5 关游戏", check: s => s.gameRoundsPlayed >= 5 },
   { id: "play_20_rounds", icon: "🎯", title: "闯关达人", desc: "玩了 20 关游戏", check: s => s.gameRoundsPlayed >= 20 },
-  { id: "song_1", icon: "🎵", title: "乐乐歌友", desc: "听乐乐唱第 1 首歌", check: s => s.songsHeard >= 1 },
-  { id: "song_3", icon: "🎶", title: "小小音乐家", desc: "听乐乐唱 3 首歌", check: s => s.songsHeard >= 3 },
-  { id: "song_all", icon: "🎤", title: "金曲全收藏", desc: `听乐乐唱完所有 ${SONGS.length} 首歌`, check: s => s.songsHeard >= SONGS.length },
+  { id: "song_1", icon: "🎵", title: "甜甜歌友", desc: "听甜甜唱第 1 首歌", check: s => s.songsHeard >= 1 },
+  { id: "song_3", icon: "🎶", title: "小小音乐家", desc: "听甜甜唱 3 首歌", check: s => s.songsHeard >= 3 },
+  { id: "song_all", icon: "🎤", title: "金曲全收藏", desc: `听甜甜唱完所有 ${SONGS.length} 首歌`, check: s => s.songsHeard >= SONGS.length },
   { id: "explore_shengmu", icon: "🦈", title: "声母探险家", desc: "看完所有声母", check: s => s.explored.shengmu >= SHENGMU.length },
   { id: "explore_yunmu", icon: "🐡", title: "韵母航海家", desc: "看完所有韵母", check: s => s.explored.yunmu >= YUNMU.length },
   { id: "explore_zhengti", icon: "🐢", title: "整体认读大师", desc: "看完所有整体认读", check: s => s.explored.zhengti >= ZHENGTI.length },
@@ -1232,7 +1232,7 @@ function renderList(cat) {
   });
 }
 
-/* ---------- 乐乐向导台词库 ---------- */
+/* ---------- 甜甜向导台词库 ---------- */
 const LELE_GUIDE_LINES = [
   "跟我读，你也会！✨",
   "嘴巴张开，大声念～",
@@ -1304,7 +1304,7 @@ function renderDetail(cat, idx) {
     ${wikiHtml}
   `;
 
-  // 切换时随机换一句乐乐台词
+  // 切换时随机换一句甜甜台词
   setLeleGuideBubble(LELE_GUIDE_LINES[Math.floor(Math.random() * LELE_GUIDE_LINES.length)]);
 
   // 绑定按钮
@@ -1352,7 +1352,7 @@ function renderDetail(cat, idx) {
   setTimeout(() => speakPinyin(item.pinyin), 150);
 }
 
-/* ---------- 游戏页乐乐气泡 ---------- */
+/* ---------- 游戏页甜甜气泡 ---------- */
 const LELE_GAME_PROMPTS = [
   "选一个拼音吧，加油！🌟",
   "仔细听，答案就在里面哦～",
@@ -1362,7 +1362,7 @@ const LELE_GAME_PROMPTS = [
 ];
 const LELE_CELEBRATIONS = [
   "哇！答对啦，太厉害啦！🎉",
-  "乐乐和你击个掌！🙌",
+  "甜甜和你击个掌！🙌",
   "小天才！又是你答对～",
   "奖励一颗大星星！⭐",
   "你怎么这么聪明呀～",
@@ -1370,7 +1370,7 @@ const LELE_CELEBRATIONS = [
 const LELE_ENCOURAGEMENTS = [
   "没关系，再试一次就对啦～",
   "下次我们一定可以的！",
-  "乐乐陪你再听一遍～",
+  "甜甜陪你再听一遍～",
   "答错也很厉害，你很勇敢！",
 ];
 
@@ -1636,7 +1636,7 @@ function handleAnswer(correct, btn, correctValue) {
     fb.innerHTML = `🎉 真棒！答对啦～`;
     celebrateLele();
     setGameLeleBubble(LELE_CELEBRATIONS[Math.floor(Math.random() * LELE_CELEBRATIONS.length)], "correct");
-    // 答对 3 题触发乐乐唱歌
+    // 答对 3 题触发甜甜唱歌
     if (starsThisSession >= 3 && starsThisSession % 3 === 0) {
       setTimeout(() => triggerLeleSing(), 800);
     } else {
@@ -1664,7 +1664,7 @@ function handleAnswer(correct, btn, correctValue) {
   }
 }
 
-/* —— 乐乐唱歌触发 —— */
+/* —— 甜甜唱歌触发 —— */
 async function triggerLeleSing() {
   // 选一首还没听过的歌（如果都听过，随机选）
   const unheard = SONGS.filter(s => !stats.songsList.includes(s.title));
@@ -1674,14 +1674,14 @@ async function triggerLeleSing() {
     stats.songsHeard = stats.songsList.length;
     saveStats();
   }
-  setGameLeleBubble(`🎵 乐乐给你唱一首「${song.title}」！`, "correct");
-  document.getElementById("gameFeedback").innerHTML = `🎵 乐乐正在唱：<b>${song.title}</b> ${song.emoji}<br/><small>${song.desc}</small>`;
+  setGameLeleBubble(`🎵 甜甜给你唱一首「${song.title}」！`, "correct");
+  document.getElementById("gameFeedback").innerHTML = `🎵 甜甜正在唱：<b>${song.title}</b> ${song.emoji}<br/><small>${song.desc}</small>`;
   // 唱歌期间禁用选项
   document.querySelectorAll("#gameOptions .opt-btn").forEach(b => b.disabled = true);
   await playSong(song, { mouthSelector: ".game-lele" });
   document.querySelectorAll("#gameOptions .opt-btn").forEach(b => b.disabled = false);
   checkAchievements();
-  setGameLeleBubble("乐乐唱完啦！继续加油～🌟");
+  setGameLeleBubble("甜甜唱完啦！继续加油～🌟");
   setTimeout(nextRound, 800);
 }
 

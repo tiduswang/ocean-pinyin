@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>海洋拼音乐园 · 乐乐陪你学拼音</title>
+  <title>海洋拼音乐园 · 甜甜陪你学拼音</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ===== 乐乐 SVG 卡通形象模板 =====
+  <!-- ===== 甜甜 SVG 卡通形象模板 =====
        根据照片设计：齐刘海 + 两个小辫子 + 笑眯眯 + 粉色外套内搭白T
        可重复使用，放在多个页面不同位置 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <!-- 乐乐卡通形象：齐刘海 · 两个小辫子 · 粉外套· 笑眯眯 -->
+      <!-- 甜甜卡通形象：齐刘海 · 两个小辫子 · 粉外套· 笑眯眯 -->
       <symbol id="lele-svg" viewBox="0 0 220 260">
         <!-- 阴影 -->
         <ellipse cx="110" cy="252" rx="48" ry="6" fill="rgba(0,0,0,0.18)" />
@@ -109,10 +109,10 @@
         <rect x="104" y="144" width="5" height="3" fill="#fff" rx="0.5" />
         <rect x="111" y="144" width="5" height="3" fill="#fff" rx="0.5" />
 
-        <!-- 姓名牌：乐乐 -->
+        <!-- 姓名牌：甜甜 -->
         <g>
           <rect x="88" y="205" width="44" height="20" rx="6" fill="#4fc3f7" stroke="#1e88c7" stroke-width="1.5" />
-          <text x="110" y="219" text-anchor="middle" font-family="ZCOOL KuaiLe, cursive" font-size="14" fill="#fff" font-weight="700">乐乐</text>
+          <text x="110" y="219" text-anchor="middle" font-family="ZCOOL KuaiLe, cursive" font-size="14" fill="#fff" font-weight="700">甜甜</text>
         </g>
       </symbol>
     </defs>
@@ -130,9 +130,9 @@
   <!-- 顶部导航 -->
   <header class="topbar">
     <button class="nav-back" id="navBack" aria-label="返回">‹ 返回</button>
-    <h1 class="title" id="topTitle">🌊 海洋拼音乐园 · 乐乐陪你学</h1>
+    <h1 class="title" id="topTitle">🌊 海洋拼音乐园 · 甜甜陪你学</h1>
     <div class="spacer">
-      <!-- 顶部小乐乐头像 -->
+      <!-- 顶部小甜甜头像 -->
       <svg class="top-lele" viewBox="0 0 220 260" width="44" height="52" aria-hidden="true">
         <use href="#lele-svg" xlink:href="#lele-svg" />
       </svg>
@@ -144,43 +144,43 @@
     <!-- 首页 -->
     <section class="view home-view" id="homeView">
       <div class="hero">
-        <!-- 主角乐乐 + 欢迎语气泡 -->
+        <!-- 主角甜甜 + 欢迎语气泡 -->
         <div class="hero-lele-wrap">
-          <svg class="hero-lele" viewBox="0 0 220 260" width="160" height="190" aria-label="乐乐">
+          <svg class="hero-lele" viewBox="0 0 220 260" width="160" height="190" aria-label="甜甜">
             <use href="#lele-svg" xlink:href="#lele-svg" />
           </svg>
           <div class="hero-bubble">
-            <b>嗨！我是乐乐～</b><br/>
+            <b>嗨！我是甜甜～</b><br/>
             今天一起去海底学拼音，好吗？🐟
           </div>
         </div>
-        <h2 class="hero-title">和乐乐·海洋动物一起学拼音</h2>
-        <p class="hero-sub">点一点，听一听，读一读，和乐乐、海豚、海龟交朋友吧！</p>
+        <h2 class="hero-title">和甜甜·海洋动物一起学拼音</h2>
+        <p class="hero-sub">点一点，听一听，读一读，和甜甜、海豚、海龟交朋友吧！</p>
       </div>
 
       <div class="cards">
         <button class="category-card card-shengmu" data-cat="shengmu">
           <span class="cat-emoji">🦈</span>
           <span class="cat-name">声母岛</span>
-          <span class="cat-desc">23个声母 · 乐乐带你来探险</span>
+          <span class="cat-desc">23个声母 · 甜甜带你来探险</span>
           <span class="cat-go">出发 →</span>
         </button>
         <button class="category-card card-yunmu" data-cat="yunmu">
           <span class="cat-emoji">🐡</span>
           <span class="cat-name">韵母湾</span>
-          <span class="cat-desc">24个韵母 · 乐乐教你唱</span>
+          <span class="cat-desc">24个韵母 · 甜甜教你唱</span>
           <span class="cat-go">出发 →</span>
         </button>
         <button class="category-card card-zhengti" data-cat="zhengti">
           <span class="cat-emoji">🐢</span>
           <span class="cat-name">整体认读礁</span>
-          <span class="cat-desc">16个音节 · 乐乐读你听</span>
+          <span class="cat-desc">16个音节 · 甜甜读你听</span>
           <span class="cat-go">出发 →</span>
         </button>
         <button class="category-card card-game" data-cat="game">
           <span class="cat-emoji">🐬</span>
           <span class="cat-name">拼音闯关</span>
-          <span class="cat-desc">5 大关卡 · 赢星星 · 听乐乐唱歌</span>
+          <span class="cat-desc">5 大关卡 · 赢星星 · 听甜甜唱歌</span>
           <span class="cat-go">开始玩 →</span>
         </button>
       </div>
@@ -225,7 +225,7 @@
         <button class="category-card card-game" data-cat="game">
           <span class="cat-emoji">🐬</span>
           <span class="cat-name">拼音闯关</span>
-          <span class="cat-desc">5 大关卡 · 赢星星 · 听乐乐唱歌</span>
+          <span class="cat-desc">5 大关卡 · 赢星星 · 听甜甜唱歌</span>
           <span class="cat-go">开始玩 →</span>
         </button>
         <button class="category-card card-ach" data-cat="achievements">
@@ -254,9 +254,9 @@
     <!-- 详情页 -->
     <section class="view detail-view" id="detailView" hidden>
       <div class="detail-wrap">
-        <!-- 乐乐小向导 -->
+        <!-- 甜甜小向导 -->
         <div class="lele-guide">
-          <svg class="lele-guide-svg" viewBox="0 0 220 260" width="110" height="130" aria-label="乐乐">
+          <svg class="lele-guide-svg" viewBox="0 0 220 260" width="110" height="130" aria-label="甜甜">
             <use href="#lele-svg" xlink:href="#lele-svg" />
           </svg>
           <div class="lele-guide-bubble" id="leleGuideBubble">
@@ -273,7 +273,7 @@
       <div id="levelSelect">
         <div class="lvl-header">
           <h2 class="lvl-title">🎮 拼音闯关</h2>
-          <p class="lvl-tip">选一个关卡开始挑战！每答对 3 题，乐乐就会给你唱一首世界名曲 🎵</p>
+          <p class="lvl-tip">选一个关卡开始挑战！每答对 3 题，甜甜就会给你唱一首世界名曲 🎵</p>
         </div>
         <div class="level-grid" id="levelCards"></div>
 
@@ -290,7 +290,7 @@
           <div class="game-title" id="gameLevelTitle">🎮 关卡</div>
         </div>
         <div class="game-lele-row">
-          <svg class="game-lele" viewBox="0 0 220 260" width="100" height="118" aria-label="乐乐">
+          <svg class="game-lele" viewBox="0 0 220 260" width="100" height="118" aria-label="甜甜">
             <use href="#lele-svg" xlink:href="#lele-svg" />
           </svg>
           <div class="game-lele-bubble" id="gameLeleBubble">
@@ -319,7 +319,7 @@
 
   <!-- 底部 -->
   <footer class="footer">
-    <span>🐟 乐乐提示：点击拼音卡片可以听发音哦 🐢</span>
+    <span>🐟 甜甜提示：点击拼音卡片可以听发音哦 🐢</span>
   </footer>
 
   <script src="app.js"></script>

@@ -146,7 +146,7 @@ body {
   animation: leleBob 2.4s ease-in-out infinite;
 }
 
-/* ===== 乐乐通用动画 ===== */
+/* ===== 甜甜通用动画 ===== */
 @keyframes leleBob {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-10px) rotate(2deg); }
@@ -197,7 +197,7 @@ body {
   max-width: 720px;
 }
 
-/* 首页乐乐 + 欢迎气泡 */
+/* 首页甜甜 + 欢迎气泡 */
 .hero-lele-wrap {
   display: flex;
   justify-content: center;
@@ -755,7 +755,7 @@ body {
   font-size: 1rem;
 }
 
-/* ===== 乐乐唱歌动画 ===== */
+/* ===== 甜甜唱歌动画 ===== */
 .game-lele.singing {
   animation: leleBob 0.45s ease-in-out infinite, singMouth 0.25s ease-in-out infinite;
 }
