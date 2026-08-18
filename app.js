@@ -8,21 +8,21 @@
  * 数据刻意只收海洋/水生主题，便于孩子联想记忆。
  */
 
-// 声母（23个）
+// 声母（23个）— 海洋主题
 const SHENGMU = [
   { pinyin: "b", word: "鲍鱼", emoji: "🦪", py: "bào yú",
     desc: "鲍鱼紧紧贴在礁石上，遇到危险就吸得牢牢的。读 b 的时候，像把小嘴唇轻轻闭上再“啵”地打开。" },
   { pinyin: "p", word: "螃蟹", emoji: "🦀", py: "páng xiè",
     desc: "小螃蟹横着走路，举着两只大钳子。读 p 时，和 b 差不多，但要用力“噗”地吐一口气。" },
-  { pinyin: "m", word: "鳗鱼", emoji: "🐍", py: "mán yú",
+  { pinyin: "m", word: "鳗鱼", emoji: "🐟", py: "mán yú",
     desc: "鳗鱼像长蛇一样在水里扭来扭去。读 m 时，嘴巴闭着，鼻子哼出“嗯嗯”的声音。" },
-  { pinyin: "f", word: "飞鱼", emoji: "🐟", py: "fēi yú",
+  { pinyin: "f", word: "飞鱼", emoji: "🐠", py: "fēi yú",
     desc: "飞鱼张开像翅膀一样的鳍，能飞出海面滑翔。读 f 时，上牙咬下嘴唇，轻轻吹气“夫——”。" },
   { pinyin: "d", word: "海胆", emoji: "🦔", py: "hǎi dǎn",
     desc: "海胆圆滚滚的，身上全是刺。读 d 时，舌尖顶住上牙膛，再轻轻弹开“得”。" },
   { pinyin: "t", word: "海豚", emoji: "🐬", py: "hǎi tún",
     desc: "海豚最聪明啦，会跳出水面翻跟头。读 t 时，和 d 差不多，但要用力送出一口气“特”。" },
-  { pinyin: "n", word: "海牛", emoji: "🐮", py: "hǎi niú",
+  { pinyin: "n", word: "海牛", emoji: "🐋", py: "hǎi niú",
     desc: "海牛慢吞吞地吃海草，被人叫“美人鱼”。读 n 时，舌尖顶住上牙膛，鼻子出气“呢”。" },
   { pinyin: "l", word: "海龙", emoji: "🐉", py: "hǎi lóng",
     desc: "海龙身上长着小叶子，藏在海藻里谁也找不到。读 l 时，舌尖顶住上牙膛，声音从两边出“勒”。" },
@@ -30,23 +30,23 @@ const SHENGMU = [
     desc: "海龟背着大硬壳，能在海里游很远很远。读 g 时，舌根顶住软腭，再放开“哥”。" },
   { pinyin: "k", word: "贝壳", emoji: "🐚", py: "bèi ké",
     desc: "海边能捡到漂亮的贝壳。读 k 时，和 g 差不多，但要用力送气“科”。" },
-  { pinyin: "h", word: "海葵", emoji: "🌸", py: "hǎi kuí",
+  { pinyin: "h", word: "海葵", emoji: "🪸", py: "hǎi kuí",
     desc: "海葵像开在水下的花，小丑鱼最喜欢躲在里面。读 h 时，舌根靠近软腭，像哈气一样“喝”。" },
   { pinyin: "j", word: "鲸鱼", emoji: "🐳", py: "jīng yú",
     desc: "鲸鱼是海里最大的动物，会喷出高高的水柱。读 j 时，舌面贴住硬腭，轻轻放开“机”。" },
-  { pinyin: "q", word: "旗鱼", emoji: "🗡️", py: "qí yú",
+  { pinyin: "q", word: "旗鱼", emoji: "🐟", py: "qí yú",
     desc: "旗鱼背上竖着像旗子一样的鳍，游得飞快。读 q 时，和 j 差不多，但要用力送气“七”。" },
   { pinyin: "x", word: "海虾", emoji: "🦐", py: "hǎi xiā",
     desc: "小虾米一弹一弹地后退，眼睛圆溜溜。读 x 时，舌面靠近硬腭，留条缝出气“西”。" },
   { pinyin: "zh", word: "章鱼", emoji: "🐙", py: "zhāng yú",
     desc: "章鱼有八条腿，还会喷墨汁逃跑。读 zh 时，舌尖翘起顶住硬腭“知”。" },
-  { pinyin: "ch", word: "赤魟", emoji: "🪁", py: "chì hóng",
+  { pinyin: "ch", word: "赤魟", emoji: "🐟", py: "chì hóng",
     desc: "赤魟扁扁的，像在水里飞翔。读 ch 时，和 zh 差不多，但要送气“吃”。" },
   { pinyin: "sh", word: "鲨鱼", emoji: "🦈", py: "shā yú",
     desc: "鲨鱼牙齿尖尖的，是海里的大猎手。读 sh 时，舌尖翘起靠近硬腭“诗”。" },
-  { pinyin: "r", word: "热带鱼", emoji: "🐠", py: "rè dài yú",
+  { pinyin: "r", word: "热带鱼", emoji: "🐡", py: "rè dài yú",
     desc: "热带鱼穿着花花绿绿的衣服，游来游去真好看。读 r 时，和 sh 差不多，但嗓子要出声“日”。" },
-  { pinyin: "z", word: "紫螺", emoji: "🐚", py: "zǐ luó",
+  { pinyin: "z", word: "紫螺", emoji: "🐌", py: "zǐ luó",
     desc: "紫螺的壳是紫色的，转着圈圈。读 z 时，舌尖平贴上门牙背后“资”。" },
   { pinyin: "c", word: "刺豚", emoji: "🐡", py: "cì tún",
     desc: "刺豚一生气就鼓成圆球，浑身是刺。读 c 时，和 z 差不多，但用力送气“次”。" },
@@ -76,13 +76,13 @@ const YUNMU = [
     desc: "读 ai 时，先 a 后 i 连起来，像喊人“哎——”。" },
   { pinyin: "ei", word: "飞鱼", emoji: "🐟", py: "fēi yú",
     desc: "读 ei 时，先 e 后 i 连起来，像使劲搬东西“欸——”。" },
-  { pinyin: "ui", word: "海葵", emoji: "🌸", py: "hǎi kuí",
+  { pinyin: "ui", word: "海葵", emoji: "🪸", py: "hǎi kuí",
     desc: "读 ui 时，先 u 后 i 连起来，像吹口哨“喂——”。" },
   { pinyin: "ao", word: "鲍鱼", emoji: "🦪", py: "bào yú",
     desc: "读 ao 时，先 a 后 o 连起来，像比赛加油“熬——”。" },
   { pinyin: "ou", word: "海鸥", emoji: "🕊️", py: "hǎi ōu",
     desc: "读 ou 时，先 o 后 u 连起来，像海鸥叫“欧——”。" },
-  { pinyin: "iu", word: "海鳅", emoji: "🐍", py: "hǎi qiū",
+  { pinyin: "iu", word: "海鳅", emoji: "🐟", py: "hǎi qiū",
     desc: "读 iu 时，先 i 后 u 连起来，像小皮球“优——”。" },
   { pinyin: "ie", word: "螃蟹", emoji: "🦀", py: "páng xiè",
     desc: "读 ie 时，先 i 后 e 连起来，像小树叶“耶——”。" },
@@ -94,7 +94,7 @@ const YUNMU = [
     desc: "读 an 时，先 a 后 n，舌尖慢慢顶上牙膛“安——”。" },
   { pinyin: "en", word: "海参", emoji: "🥒", py: "hǎi shēn",
     desc: "读 en 时，先 e 后 n，鼻子出气“恩——”。" },
-  { pinyin: "in", word: "金鱼", emoji: "🐡", py: "jīn yú",
+  { pinyin: "in", word: "金鱼", emoji: "🐠", py: "jīn yú",
     desc: "读 in 时，先 i 后 n，像小铃铛“音——”。" },
   { pinyin: "un", word: "海豚", emoji: "🐬", py: "hǎi tún",
     desc: "读 un 时，先 u 后 n，像小车轮“温——”。" },
@@ -104,7 +104,7 @@ const YUNMU = [
     desc: "读 ang 时，嘴巴张大，声音从鼻子出“昂——”。" },
   { pinyin: "eng", word: "海风", emoji: "🌬️", py: "hǎi fēng",
     desc: "读 eng 时，先 e 后 ng，像大风“哼——”。" },
-  { pinyin: "ing", word: "海星", emoji: "🌟", py: "hǎi xīng",
+  { pinyin: "ing", word: "海星", emoji: "⭐", py: "hǎi xīng",
     desc: "读 ing 时，先 i 后 ng，像小铃铛“叮铃——”。" },
   { pinyin: "ong", word: "海龙", emoji: "🐉", py: "hǎi lóng",
     desc: "读 ong 时，先 o 后 ng，像敲钟“咚——”。" },
@@ -114,13 +114,13 @@ const YUNMU = [
 const ZHENGTI = [
   { pinyin: "zhi", word: "海蛭", emoji: "🪱", py: "hǎi zhì",
     desc: "整体认读音节，直接读“知”。不用拼，一口读出来。" },
-  { pinyin: "chi", word: "赤魟", emoji: "🪁", py: "chì hóng",
+  { pinyin: "chi", word: "赤魟", emoji: "🐟", py: "chì hóng",
     desc: "整体认读音节，直接读“吃”。不用拼，一口读出来。" },
   { pinyin: "shi", word: "海狮", emoji: "🦭", py: "hǎi shī",
     desc: "整体认读音节，直接读“诗”。海狮会顶球表演哦。" },
   { pinyin: "ri", word: "海日", emoji: "🌅", py: "hǎi rì",
     desc: "整体认读音节，直接读“日”。海上升起的太阳真暖和。" },
-  { pinyin: "zi", word: "紫螺", emoji: "🐚", py: "zǐ luó",
+  { pinyin: "zi", word: "紫螺", emoji: "🐌", py: "zǐ luó",
     desc: "整体认读音节，直接读“资”。不用拼，一口读出来。" },
   { pinyin: "ci", word: "刺豚", emoji: "🐡", py: "cì tún",
     desc: "整体认读音节，直接读“次”。不用拼，一口读出来。" },
@@ -223,6 +223,84 @@ const CATEGORIES = {
   shengmu: { title: "声母岛", tip: "声母是拼音开头的部分，一起来认识 23 个声母吧！", data: SHENGMU },
   yunmu:   { title: "韵母湾", tip: "韵母跟在声母后面，张大嘴巴唱起来，24 个韵母！", data: YUNMU },
   zhengti: { title: "整体认读礁", tip: "这些音节不用拼，直接读出来！一共 16 个。", data: ZHENGTI },
+};
+
+/* ============================================================
+   动物主题园 — 4 个地区主题（每个含 12 个特色动物）
+   每个动物都关联一个拼音，便于联想学习
+   ============================================================ */
+
+// 南极北极动物（12个）
+const POLAR_ANIMALS = [
+  { pinyin: "q", word: "企鹅", emoji: "🐧", py: "qǐ é", desc: "企鹅穿着黑白小西装，摇摇晃晃走路，是南极的小绅士。" },
+  { pinyin: "x", word: "海象", emoji: "🦭", py: "hǎi xiàng", desc: "海象长着两根长长的牙，胡子翘翘的，住在北极冰上。" },
+  { pinyin: "b", word: "北极熊", emoji: "🐻‍❄️", py: "běi jí xióng", desc: "北极熊是白色大熊，最爱在冰上抓海豹。" },
+  { pinyin: "h", word: "海豹", emoji: "🦭", py: "hǎi bào", desc: "海豹圆滚滚的，会在冰上滚来滚去。" },
+  { pinyin: "x", word: "雪鸮", emoji: "🦉", py: "xuě xiāo", desc: "雪鸮是白色的猫头鹰，雪地里最会捉老鼠。" },
+  { pinyin: "n", word: "海鹦", emoji: "🐦", py: "hǎi yīng", desc: "海鹦嘴巴又大又红，像叼着彩色小铲子。" },
+  { pinyin: "l", word: "旅鼠", emoji: "🐭", py: "lǚ shǔ", desc: "旅鼠小小只，是雪鸮和北极狐最爱吃的点心。" },
+  { pinyin: "h", word: "北极狐", emoji: "🦊", py: "běi jí hú", desc: "北极狐冬天毛白白的，藏在雪里谁也找不到。" },
+  { pinyin: "j", word: "驯鹿", emoji: "🦌", py: "xùn lù", desc: "驯鹿头顶大角，传说中给圣诞老人拉雪橇。" },
+  { pinyin: "m", word: "麝牛", emoji: "🐂", py: "shè niú", desc: "麝牛毛长长的，北极风雪再大也不怕。" },
+  { pinyin: "w", word: "威德尔海豹", emoji: "🦭", py: "wēi dé ěr hǎi bào", desc: "威德尔海豹会用牙齿啃冰洞换气。" },
+  { pinyin: "x", word: "信天翁", emoji: "🕊️", py: "xìn tiān wēng", desc: "信天翁是会飞的大鸟，能张开翅膀两米多。" },
+];
+
+// 非洲动物（12个）
+const AFRICA_ANIMALS = [
+  { pinyin: "sh", word: "狮子", emoji: "🦁", py: "shī zi", desc: "狮子是非洲大草原的百兽之王，公狮子有金色大鬃毛。" },
+  { pinyin: "d", word: "大象", emoji: "🐘", py: "dà xiàng", desc: "大象长鼻子甩来甩去，能喝水能摘树叶。" },
+  { pinyin: "ch", word: "长颈鹿", emoji: "🦒", py: "cháng jǐng lù", desc: "长颈鹿脖子高高的，能吃到最高的树叶。" },
+  { pinyin: "b", word: "斑马", emoji: "🦓", py: "bān mǎ", desc: "斑马穿着黑白条纹衣，每只花纹都不同。" },
+  { pinyin: "h", word: "河马", emoji: "🦛", py: "hé mǎ", desc: "河马嘴巴超大，泡在水里凉快。" },
+  { pinyin: "x", word: "犀牛", emoji: "🦏", py: "xī niú", desc: "犀牛头顶尖角，皮厚得像穿了铠甲。" },
+  { pinyin: "c", word: "猎豹", emoji: "🐆", py: "liè bào", desc: "猎豹是陆地上跑得最快的动物，比车还快！" },
+  { pinyin: "h", word: "鬣狗", emoji: "🐶", py: "liè gǒu", desc: "鬣狗爱成群结队，笑起来咯咯咯。" },
+  { pinyin: "h", word: "火烈鸟", emoji: "🦩", py: "huǒ liè niǎo", desc: "火烈鸟全身粉红色，单脚站着睡觉。" },
+  { pinyin: "y", word: "鸵鸟", emoji: "🦤", py: "tuó niǎo", desc: "鸵鸟是最大的鸟，不会飞但跑得飞快。" },
+  { pinyin: "c", word: "鳄鱼", emoji: "🐊", py: "è yú", desc: "鳄鱼藏在河里，张着大嘴等猎物。" },
+  { pinyin: "h", word: "狐獴", emoji: "🦡", py: "hú měng", desc: "狐獴站得直直的，像小哨兵一样放哨。" },
+];
+
+// 中国动物（12个）
+const CHINA_ANIMALS = [
+  { pinyin: "x", word: "熊猫", emoji: "🐼", py: "xióng māo", desc: "大熊猫黑白相间，爱吃竹子，是国宝！" },
+  { pinyin: "j", word: "金丝猴", emoji: "🐒", py: "jīn sī hóu", desc: "金丝猴一身金毛，住在高山森林里。" },
+  { pinyin: "h", word: "东北虎", emoji: "🐯", py: "dōng běi hǔ", desc: "东北虎是最大的猫科动物，住在东北森林。" },
+  { pinyin: "d", word: "丹顶鹤", emoji: "🦩", py: "dān dǐng hè", desc: "丹顶鹤头顶一点红，跳起舞来真好看。" },
+  { pinyin: "z", word: "朱鹮", emoji: "🐦", py: "zhū huán", desc: "朱鹮粉红如霞，差点消失又被救回来。" },
+  { pinyin: "y", word: "扬子鳄", emoji: "🐊", py: "yáng zǐ è", desc: "扬子鳄是中国特有，比恐龙还古老。" },
+  { pinyin: "l", word: "羚牛", emoji: "🐂", py: "líng niú", desc: "羚牛角弯弯的，住在秦岭大山里。" },
+  { pinyin: "z", word: "藏羚羊", emoji: "🐐", py: "zàng líng yáng", desc: "藏羚羊跑得飞快，住青藏高原。" },
+  { pinyin: "b", word: "白鳍豚", emoji: "🐬", py: "bái qí tún", desc: "白鳍豚住在长江，被称为水中大熊猫。" },
+  { pinyin: "h", word: "红腹锦鸡", emoji: "🐔", py: "hóng fù jǐn jī", desc: "红腹锦鸡七彩羽毛，像小凤凰。" },
+  { pinyin: "m", word: "麋鹿", emoji: "🦌", py: "mí lù", desc: "麋鹿叫四不像，角像鹿又不是鹿。" },
+  { pinyin: "y", word: "岩羊", emoji: "🐏", py: "yán yáng", desc: "岩羊能在悬崖上跳来跳去，超厉害。" },
+];
+
+// 澳洲动物（12个）
+const OCEANIA_ANIMALS = [
+  { pinyin: "d", word: "袋鼠", emoji: "🦘", py: "dài shǔ", desc: "袋鼠后腿超有力，宝宝在妈妈袋子里长大。" },
+  { pinyin: "k", word: "考拉", emoji: "🐨", py: "kǎo lā", desc: "考拉爱抱树睡大觉，只吃桉树叶。" },
+  { pinyin: "e", word: "鸸鹋", emoji: "🦤", py: "ér miáo", desc: "鸸鹋是大鸟不会飞，跑得飞快。" },
+  { pinyin: "y", word: "鸭嘴兽", emoji: "🦦", py: "yā zuǐ shòu", desc: "鸭嘴兽嘴巴像鸭子，会生蛋却是哺乳动物。" },
+  { pinyin: "q", word: "袋熊", emoji: "🐻", py: "dài xióng", desc: "袋熊拉的便便是方块形，超神奇！" },
+  { pinyin: "w", word: "袋鼬", emoji: "🐭", py: "dài qú", desc: "袋鼬小小只，是澳洲的小猎手。" },
+  { pinyin: "w", word: "袋狼", emoji: "🐺", py: "dài láng", desc: "袋狼背上有条纹，可惜已经灭绝了。" },
+  { pinyin: "n", word: "南乔木鸟", emoji: "🦜", py: "nán qiáo mù niǎo", desc: "南乔木鸟色彩鲜艳，会学人说话。" },
+  { pinyin: "j", word: "几维鸟", emoji: "🐦", py: "jǐ wéi niǎo", desc: "几维鸟不会飞，蛋比身体还大！" },
+  { pinyin: "d", word: "丁哥犬", emoji: "🐕", py: "dīng gē quǎn", desc: "丁哥犬是野生狗，会嗷嗷叫。" },
+  { pinyin: "x", word: "笑翠鸟", emoji: "🐦", py: "xiào cuì niǎo", desc: "笑翠鸟叫声像人的笑声，哈哈哈。" },
+  { pinyin: "p", word: "袋貂", emoji: "🐿️", py: "dài diāo", desc: "袋貂大眼睛，夜里最精神。" },
+];
+
+// 主题元数据
+const THEMES = {
+  ocean:    { title: "海洋动物", tip: "海豚、海龟、鲸鱼…一起来海底世界！", data: [...SHENGMU, ...YUNMU, ...ZHENGTI] },
+  polar:    { title: "南极北极", tip: "企鹅、北极熊、海豹…冰雪世界！", data: POLAR_ANIMALS },
+  africa:   { title: "非洲动物", tip: "狮子、大象、长颈鹿…大草原！", data: AFRICA_ANIMALS },
+  china:    { title: "中国动物", tip: "熊猫、金丝猴、东北虎…国宝！", data: CHINA_ANIMALS },
+  oceania:  { title: "澳洲动物", tip: "袋鼠、考拉、鸭嘴兽…神奇的澳洲！", data: OCEANIA_ANIMALS },
 };
 
 /* ============================================================
@@ -505,6 +583,16 @@ const ACHIEVEMENTS = [
   { id: "explore_shengmu", icon: "🦈", title: "声母探险家", desc: "看完所有声母", check: s => s.explored.shengmu >= SHENGMU.length },
   { id: "explore_yunmu", icon: "🐡", title: "韵母航海家", desc: "看完所有韵母", check: s => s.explored.yunmu >= YUNMU.length },
   { id: "explore_zhengti", icon: "🐢", title: "整体认读大师", desc: "看完所有整体认读", check: s => s.explored.zhengti >= ZHENGTI.length },
+  { id: "explore_polar", icon: "🐧", title: "极地探险家", desc: "看完南极北极动物", check: s => (s.explored["theme-polar"] || 0) >= POLAR_ANIMALS.length },
+  { id: "explore_africa", icon: "🦁", title: "草原冒险王", desc: "看完非洲动物", check: s => (s.explored["theme-africa"] || 0) >= AFRICA_ANIMALS.length },
+  { id: "explore_china", icon: "🐼", title: "国宝守护者", desc: "看完中国动物", check: s => (s.explored["theme-china"] || 0) >= CHINA_ANIMALS.length },
+  { id: "explore_oceania", icon: "🦘", title: "澳洲发现者", desc: "看完澳洲动物", check: s => (s.explored["theme-oceania"] || 0) >= OCEANIA_ANIMALS.length },
+  { id: "explore_all_themes", icon: "🌏", title: "环球旅行家", desc: "看完所有 5 个动物主题", check: s =>
+      (s.explored["theme-ocean"] || 0) >= (SHENGMU.length + YUNMU.length + ZHENGTI.length) &&
+      (s.explored["theme-polar"] || 0) >= POLAR_ANIMALS.length &&
+      (s.explored["theme-africa"] || 0) >= AFRICA_ANIMALS.length &&
+      (s.explored["theme-china"] || 0) >= CHINA_ANIMALS.length &&
+      (s.explored["theme-oceania"] || 0) >= OCEANIA_ANIMALS.length },
   { id: "level_2", icon: "🧩", title: "多面手", desc: "通过 2 种不同关卡", check: s => Object.values(s.levelWins).filter(x => x > 0).length >= 2 },
   { id: "level_all", icon: "🌟", title: "全能冠军", desc: "通过所有 5 种关卡", check: s => Object.values(s.levelWins).filter(x => x > 0).length >= 5 },
 ];
@@ -643,8 +731,14 @@ navBack.addEventListener("click", goBack);
 /* ---------- 渲染列表页 ---------- */
 function renderList(cat) {
   currentCat = cat;
-  const meta = CATEGORIES[cat];
-  topTitle.textContent = `🌊 ${meta.title}`;
+  // 兼容拼音分类（CATEGORIES）和动物主题（THEMES）
+  let meta = CATEGORIES[cat];
+  if (!meta && cat.startsWith("theme-")) {
+    const key = cat.slice(6);
+    meta = THEMES[key];
+  }
+  if (!meta) return;
+  topTitle.textContent = `${meta.title}`;
   document.getElementById("listTitle").textContent = meta.title;
   document.getElementById("listTip").textContent = meta.tip;
   const grid = document.getElementById("pinyinGrid");
@@ -691,7 +785,12 @@ function setLeleGuideBubble(text) {
 function renderDetail(cat, idx) {
   currentCat = cat;
   currentIndex = idx;
-  const meta = CATEGORIES[cat];
+  let meta = CATEGORIES[cat];
+  if (!meta && cat.startsWith("theme-")) {
+    const key = cat.slice(6);
+    meta = THEMES[key];
+  }
+  if (!meta) return;
   const item = meta.data[idx];
   topTitle.textContent = `${item.pinyin} · ${item.word}`;
 

@@ -303,6 +303,28 @@ body {
 .card-game { background: linear-gradient(160deg, #ba68c8, #6a1b9a); }
 .card-ach { background: linear-gradient(160deg, #ffd54f, #f57c00); }
 
+/* 主题卡片 */
+.section-title {
+  color: var(--white);
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  margin: 28px 0 6px;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.25);
+}
+.section-sub {
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+.theme-cards {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.card-theme-ocean   { background: linear-gradient(160deg, #29b6f6, #01579b); }
+.card-theme-polar   { background: linear-gradient(160deg, #b3e5fc, #4fc3f7); color: #01579b; }
+.card-theme-polar .cat-name, .card-theme-polar .cat-desc, .card-theme-polar .cat-go { color: #01579b; }
+.card-theme-africa  { background: linear-gradient(160deg, #ffb74d, #e65100); }
+.card-theme-china   { background: linear-gradient(160deg, #ef5350, #b71c1c); }
+.card-theme-oceania { background: linear-gradient(160deg, #aed581, #33691e); }
+
 .floating-creatures {
   position: relative;
   height: 70px;
