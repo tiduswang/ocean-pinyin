@@ -488,31 +488,58 @@ function makeNoiseBuffer(ctx, duration = 2) {
   return buf;
 }
 
-/* —— 海洋 BGM：海浪声 + 偶尔的海豚音 —— */
+/* —— 海洋 BGM：柔和海浪 + 海豚音 ——
+ * 优化：多层低通滤波 + 低音量，避免纯噪音感
+ */
 function startOceanBgm() {
   const ctx = getBgmCtx();
   if (!ctx) return;
   stopBgm();
   currentTheme = "ocean";
 
-  // 白噪声 → 低通滤波 → LFO 调制音量（模拟海浪起伏）
+  // 粉红噪声（比白噪声更柔和）→ 双层低通滤波 → 慢速音量调制（海浪起伏）
   const noise = ctx.createBufferSource();
-  noise.buffer = makeNoiseBuffer(ctx, 3);
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < data.length; i++) {
+    const white = Math.random() * 2 - 1;
+    // 粉红噪声滤波
+    last = (last + 0.02 * white) / 1.02;
+    data[i] = last * 3.5;
+  }
+  noise.buffer = buf;
   noise.loop = true;
-  const filter = ctx.createBiquadFilter();
-  filter.type = "lowpass";
-  filter.frequency.value = 500;
+  // 第一层低通：截止更低，去除高频刺耳
+  const filter1 = ctx.createBiquadFilter();
+  filter1.type = "lowpass";
+  filter1.frequency.value = 350;
+  filter1.Q.value = 0.5;
+  // 第二层低通：进一步柔化
+  const filter2 = ctx.createBiquadFilter();
+  filter2.type = "lowpass";
+  filter2.frequency.value = 600;
   const gain = ctx.createGain();
-  gain.gain.value = 0.08;
-  // LFO 调制音量，模拟海浪
+  gain.gain.value = 0.06;  // 降音量
+  // LFO 调制音量，模拟海浪起伏
   const lfo = ctx.createOscillator();
-  lfo.frequency.value = 0.15;
+  lfo.frequency.value = 0.12;
   const lfoGain = ctx.createGain();
-  lfoGain.gain.value = 0.06;
+  lfoGain.gain.value = 0.04;
   lfo.connect(lfoGain).connect(gain.gain);
-  noise.connect(filter).connect(gain).connect(ctx.destination);
+  noise.connect(filter1).connect(filter2).connect(gain).connect(ctx.destination);
   noise.start(); lfo.start();
-  bgmNodes.push(noise, filter, gain, lfo, lfoGain);
+  bgmNodes.push(noise, filter1, filter2, gain, lfo, lfoGain);
+
+  // 柔和的背景音：低频正弦波（模拟海深处的回响）
+  const bg = ctx.createOscillator();
+  const bgGain = ctx.createGain();
+  bg.type = "sine";
+  bg.frequency.value = 80;
+  bgGain.gain.value = 0.02;
+  bg.connect(bgGain).connect(ctx.destination);
+  bg.start();
+  bgmNodes.push(bg, bgGain);
 
   // 偶尔的海豚音
   const scheduleDolphin = () => {
@@ -525,59 +552,85 @@ function startOceanBgm() {
     osc.frequency.exponentialRampToValueAtTime(startFreq * 1.8, ctx.currentTime + 0.3);
     osc.frequency.exponentialRampToValueAtTime(startFreq * 0.9, ctx.currentTime + 0.6);
     g.gain.setValueAtTime(0, ctx.currentTime);
-    g.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.05);
+    g.gain.linearRampToValueAtTime(0.05, ctx.currentTime + 0.05);
     g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
     osc.connect(g).connect(ctx.destination);
     osc.start();
     osc.stop(ctx.currentTime + 0.7);
-    setTimeout(scheduleDolphin, 3000 + Math.random() * 5000);
+    setTimeout(scheduleDolphin, 4000 + Math.random() * 6000);
   };
-  setTimeout(scheduleDolphin, 2000);
+  setTimeout(scheduleDolphin, 2500);
 }
 
-/* —— 极地 BGM：风雪呼啸 —— */
+/* —— 极地 BGM：柔和风雪 ——
+ * 优化：粉红噪声 + 更低截止频率 + 更低音量，避免刺耳
+ */
 function startPolarBgm() {
   const ctx = getBgmCtx();
   if (!ctx) return;
   stopBgm();
   currentTheme = "polar";
 
-  // 白噪声 → 带通滤波 → 慢速音量调制（风声）
+  // 粉红噪声 → 低通滤波 → 慢速频率漂移（风声）
   const noise = ctx.createBufferSource();
-  noise.buffer = makeNoiseBuffer(ctx, 3);
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < data.length; i++) {
+    const white = Math.random() * 2 - 1;
+    last = (last + 0.02 * white) / 1.02;
+    data[i] = last * 3.5;
+  }
+  noise.buffer = buf;
   noise.loop = true;
   const filter = ctx.createBiquadFilter();
-  filter.type = "bandpass";
-  filter.frequency.value = 800;
-  filter.Q.value = 0.5;
+  filter.type = "lowpass";  // 改为低通，比 bandpass 更柔和
+  filter.frequency.value = 500;
+  filter.Q.value = 0.3;
   const gain = ctx.createGain();
-  gain.gain.value = 0.05;
+  gain.gain.value = 0.04;  // 降音量
   // 风的呼啸感：频率缓慢漂移
   const lfo = ctx.createOscillator();
   lfo.frequency.value = 0.08;
   const lfoGain = ctx.createGain();
-  lfoGain.gain.value = 400;
+  lfoGain.gain.value = 200;
   lfo.connect(lfoGain).connect(filter.frequency);
+  // 音量也有缓慢起伏
+  const volLfo = ctx.createOscillator();
+  volLfo.frequency.value = 0.05;
+  const volLfoGain = ctx.createGain();
+  volLfoGain.gain.value = 0.02;
+  volLfo.connect(volLfoGain).connect(gain.gain);
   noise.connect(filter).connect(gain).connect(ctx.destination);
-  noise.start(); lfo.start();
-  bgmNodes.push(noise, filter, gain, lfo, lfoGain);
+  noise.start(); lfo.start(); volLfo.start();
+  bgmNodes.push(noise, filter, gain, lfo, lfoGain, volLfo, volLfoGain);
 
-  // 偶尔的冰裂声
+  // 柔和的背景音：低频正弦波（模拟冰原的空旷感）
+  const bg = ctx.createOscillator();
+  const bgGain = ctx.createGain();
+  bg.type = "sine";
+  bg.frequency.value = 65;
+  bgGain.gain.value = 0.025;
+  bg.connect(bgGain).connect(ctx.destination);
+  bg.start();
+  bgmNodes.push(bg, bgGain);
+
+  // 偶尔的冰裂声（更轻柔）
   const scheduleCrack = () => {
     if (!bgmRunning || currentTheme !== "polar") return;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = "triangle";
-    osc.frequency.setValueAtTime(120 + Math.random() * 100, ctx.currentTime);
+    osc.frequency.setValueAtTime(150 + Math.random() * 80, ctx.currentTime);
     g.gain.setValueAtTime(0, ctx.currentTime);
-    g.gain.linearRampToValueAtTime(0.04, ctx.currentTime + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    g.gain.linearRampToValueAtTime(0.03, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
     osc.connect(g).connect(ctx.destination);
     osc.start();
-    osc.stop(ctx.currentTime + 0.3);
-    setTimeout(scheduleCrack, 4000 + Math.random() * 6000);
+    osc.stop(ctx.currentTime + 0.4);
+    setTimeout(scheduleCrack, 5000 + Math.random() * 7000);
   };
-  setTimeout(scheduleCrack, 3000);
+  setTimeout(scheduleCrack, 3500);
 }
 
 /* —— 非洲 BGM：低音鼓节奏 —— */
@@ -1478,14 +1531,17 @@ function nextRound() {
   else if (currentLevelId === 5) makeSpellRound();
 }
 
-/* —— 关卡1：听音选拼音 —— */
+/* —— 关卡1：听音选拼音 ——
+ * 题目：只播放拼音声音，不显示任何图片/文字（避免暴露答案）
+ * 选项：4 个拼音，选听到的那个
+ */
 function makeListenRound() {
   const target = pick(allItems);
   gameCurrent = { correct: target, kind: "pinyin" };
   const opts = pick4(target, allItems, "pinyin");
   renderQuestion(`
-    <div class="gq-prompt">🔊 听一听，这是哪个拼音？</div>
-    <div class="gq-emoji">${target.emoji}</div>
+    <div class="gq-prompt">🔊 仔细听，这是哪个拼音？</div>
+    <div class="gq-emoji">👂</div>
     <button class="btn btn-play" id="replayBtn">🔊 再听一次</button>
   `);
   document.getElementById("replayBtn").addEventListener("click", () => {
@@ -1496,77 +1552,84 @@ function makeListenRound() {
   setTimeout(() => speakPinyin(target.pinyin), 250);
 }
 
-/* —— 关卡2：看图选拼音 —— */
+/* —— 关卡2：看图选拼音 ——
+ * 题目：只显示动物图片，不显示汉字（汉字会直接暴露拼音）
+ * 选项：4 个拼音，选图片动物的拼音
+ */
 function makePictureRound() {
   const target = pick(allItems);
   gameCurrent = { correct: target, kind: "pinyin" };
   const opts = pick4(target, allItems, "pinyin");
+  const imgHtml = target.img
+    ? `<img class="gq-animal-img" src="${target.img}" alt="动物图片" />`
+    : `<div class="gq-emoji big">${target.emoji}</div>`;
   renderQuestion(`
-    <div class="gq-prompt">👀 这是什么动物？选它的拼音</div>
-    <div class="gq-emoji big">${target.emoji}</div>
-    <div class="gq-hint">${target.word}</div>
+    <div class="gq-prompt">👀 看图片，这个动物的拼音是？</div>
+    ${imgHtml}
   `);
   renderOptions(opts.map(o => ({ text: o.pinyin, value: o.pinyin })), target.pinyin);
-  setTimeout(() => speakWord(target.word), 250);
 }
 
-/* —— 关卡3：找同类（相同声母）—— */
+/* —— 关卡3：找同类（相同声母）——
+ * 题目：显示一个声母，问"哪个动物的拼音以这个声母开头"
+ * 选项：4 个动物名（汉字），选拼音以该声母开头的那个
+ */
 function makeSameShengmuRound() {
-  // 选一个声母作为目标，找出 4 个动物里有几个是这个声母
   const sm = pick(SHENGMU);
-  // 选 1 个匹配的动物（声母开头匹配）
-  const matching = allItems.filter(it => {
-    if (it._cat !== "shengmu") return false;
-    // 找对应声母的海洋词汇
-    return EXTRA_EXAMPLES.shengmu[sm.pinyin] && EXTRA_EXAMPLES.shengmu[sm.pinyin].some(ex => ex.includes(it.word));
-  });
-  // 改用更简单方式：4 个动物，2 个声母 X 开头，2 个不是
-  // 用海洋动物词汇表筛选 — 这里直接用 SHENGMU 数组
-  const correct = sm;
-  const wrongs = SHENGMU.filter(s => s.pinyin !== sm.pinyin);
-  const opts = [correct, ...sample(wrongs, 3)];
-  shuffle(opts);
-  gameCurrent = { correct: sm.pinyin, kind: "shengmu", targetItem: sm };
+  // 找一个拼音以该声母开头的动物（正确选项）
+  const pool = allItems.filter(it => it.py && it.py.split(" ")[0].startsWith(sm.pinyin));
+  // 若拼音池不足，用声母数组本身（声母项的 word 就是海洋动物）
+  const candidates = pool.length >= 2 ? pool : SHENGMU.filter(s => s.pinyin === sm.pinyin);
+  const correct = pick(candidates.length ? candidates : allItems);
+  // 干扰项：不以该声母开头的动物
+  const wrongPool = allItems.filter(it => it !== correct && !(it.py && it.py.split(" ")[0].startsWith(sm.pinyin)));
+  const wrongs = sample(wrongPool.length ? wrongPool : allItems.filter(it => it !== correct), 3);
+  const opts = shuffle([correct, ...wrongs]);
+  gameCurrent = { correct: correct.word, kind: "shengmu", sm };
 
   renderQuestion(`
-    <div class="gq-prompt">🔍 这些动物里，哪个的<b>声母是「${sm.pinyin}」</b>？</div>
+    <div class="gq-prompt">🔍 哪个动物的拼音以「<b>${sm.pinyin}</b>」开头？</div>
     <div class="gq-emoji big">${sm.emoji}</div>
-    <div class="gq-hint">提示：${sm.word}（${sm.py}）</div>
+    <button class="btn btn-play" id="replayBtn">🔊 听声母</button>
   `);
-  // 选项是声母
-  renderOptions(opts.map(o => ({ text: o.pinyin, value: o.pinyin })), sm.pinyin);
+  document.getElementById("replayBtn").addEventListener("click", () => speakPinyin(sm.pinyin));
+  // 选项是动物名（汉字），值为 word
+  renderOptions(opts.map(o => ({ text: o.word, value: o.word })), correct.word);
   setTimeout(() => speakPinyin(sm.pinyin), 250);
 }
 
-/* —— 关卡4：押韵大冒险 —— */
+/* —— 关卡4：押韵大冒险 ——
+ * 题目：显示一个韵母，问"哪个动物的拼音以这个韵母结尾"
+ * 选项：4 个动物名（汉字），选拼音以该韵母结尾的
+ */
 function makeRhymeRound() {
-  // 选一个韵母，找押韵的海洋动物
-  const ym = pick(YUNMU);
-  // 押韵：以这个韵母结尾的拼音（用海洋动物的拼音）
-  const rhyming = allItems.filter(it => {
-    if (!it.py) return false;
-    return it.py.split(" ").some(p => p.includes(ym.pinyin.replace(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g, c => {
-      const map = { ā:"a",á:"a",ǎ:"a",à:"a",ē:"e",é:"e",ě:"e",è:"e",ī:"i",í:"i",ǐ:"i",ì:"i",ō:"o",ó:"o",ǒ:"o",ò:"o",ū:"u",ú:"u",ǔ:"u",ù:"u",ǖ:"ü",ǘ:"ü",ǚ:"ü",ǜ:"ü" };
-      return map[c] || c;
-    })));
+  // 去声调函数
+  const stripTone = s => s.replace(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g, c => {
+    const m = { ā:"a",á:"a",ǎ:"a",à:"a",ē:"e",é:"e",ě:"e",è:"e",ī:"i",í:"i",ǐ:"i",ì:"i",ō:"o",ó:"o",ǒ:"o",ò:"o",ū:"u",ú:"u",ǔ:"u",ù:"u",ǖ:"ü",ǘ:"ü",ǚ:"ü",ǜ:"ü" };
+    return m[c] || c;
   });
-  // 找一个真正押韵的动物
-  let correctItem = null;
-  for (const it of rhyming) {
-    if (it.py.includes(ym.pinyin) || it._cat === "yunmu") {
-      correctItem = it;
-      break;
-    }
-  }
-  if (!correctItem) correctItem = pick(allItems);
-  const opts = pick4(correctItem, allItems, "pinyin");
-  gameCurrent = { correct: correctItem.pinyin, kind: "rhyme", ym };
+  const ym = pick(YUNMU);
+  const ymBase = stripTone(ym.pinyin);
+  // 正确项：拼音以该韵母结尾
+  const correctPool = allItems.filter(it => {
+    if (!it.py) return false;
+    return it.py.split(" ").some(p => stripTone(p).endsWith(ymBase));
+  });
+  const fallback = allItems.filter(it => it.py && it.py.includes(ym.pinyin));
+  const correct = pick(correctPool.length ? correctPool : (fallback.length ? fallback : allItems));
+  // 干扰项：不以该韵母结尾
+  const wrongPool = allItems.filter(it => it !== correct && it.py && !it.py.split(" ").some(p => stripTone(p).endsWith(ymBase)));
+  const wrongs = sample(wrongPool.length >= 3 ? wrongPool : allItems.filter(it => it !== correct), 3);
+  const opts = shuffle([correct, ...wrongs]);
+  gameCurrent = { correct: correct.word, kind: "rhyme", ym };
+
   renderQuestion(`
-    <div class="gq-prompt">🎵 哪个动物和「${ym.pinyin}」押韵？</div>
-    <div class="gq-emoji big">${correctItem.emoji}</div>
-    <div class="gq-hint">提示：它的拼音是「${correctItem.pinyin}」</div>
+    <div class="gq-prompt">🎵 哪个动物和「<b>${ym.pinyin}</b>」押韵？</div>
+    <div class="gq-emoji big">${ym.emoji}</div>
+    <button class="btn btn-play" id="replayBtn">🔊 听韵母</button>
   `);
-  renderOptions(opts.map(o => ({ text: o.pinyin, value: o.pinyin })), correctItem.pinyin);
+  document.getElementById("replayBtn").addEventListener("click", () => speakPinyin(ym.pinyin));
+  renderOptions(opts.map(o => ({ text: o.word, value: o.word })), correct.word);
   setTimeout(() => speakPinyin(ym.pinyin), 250);
 }
 
