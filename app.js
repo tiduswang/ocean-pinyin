@@ -367,37 +367,37 @@ const AFRICA_ANIMALS = [
 
 // 中国动物（16个）
 const CHINA_ANIMALS = [
-  { pinyin: "x", word: "熊猫", emoji: "🐼", py: "xióng māo", desc: "大熊猫黑白相间，爱吃竹子，是国宝！",
+  { pinyin: "x", word: "熊猫", img: "assets/animals/china/panda.jpg", emoji: "🐼", py: "xióng māo", desc: "大熊猫黑白相间，爱吃竹子，是国宝！",
     wiki: { 分类: "熊科", 栖息地: "中国四川", 食物: "竹子", 体型: "1.8 米", 趣味: "熊猫一天要吃 12 公斤竹子，拉粑粑 40 次！" } },
-  { pinyin: "j", word: "金丝猴", emoji: "🐒", py: "jīn sī hóu", desc: "金丝猴一身金毛，住在高山森林里。",
+  { pinyin: "j", word: "金丝猴", img: "assets/animals/china/golden-monkey.jpg", emoji: "🐒", py: "jīn sī hóu", desc: "金丝猴一身金毛，住在高山森林里。",
     wiki: { 分类: "猴科", 栖息地: "中国西南", 食物: "树叶、果实", 体型: "70 厘米", 趣味: "金丝猴一家互相帮忙带宝宝，超有爱！" } },
-  { pinyin: "h", word: "东北虎", emoji: "🐯", py: "dōng běi hǔ", desc: "东北虎是最大的猫科动物，住在东北森林。",
+  { pinyin: "h", word: "东北虎", img: "assets/animals/china/siberian-tiger.jpg", emoji: "🐯", py: "dōng běi hǔ", desc: "东北虎是最大的猫科动物，住在东北森林。",
     wiki: { 分类: "猫科", 栖息地: "东北森林", 食物: "野猪、鹿", 体型: "3 米", 趣味: "东北虎一跃能跳 10 米远！" } },
-  { pinyin: "d", word: "丹顶鹤", emoji: "🦩", py: "dān dǐng hè", desc: "丹顶鹤头顶一点红，跳起舞来真好看。",
+  { pinyin: "d", word: "丹顶鹤", img: "assets/animals/china/red-crowned-crane.jpg", emoji: "🦩", py: "dān dǐng hè", desc: "丹顶鹤头顶一点红，跳起舞来真好看。",
     wiki: { 分类: "鹤科", 栖息地: "中国湿地", 食物: "鱼、昆虫", 体型: "1.5 米", 趣味: "丹顶鹤是一夫一妻，一辈子不分开！" } },
-  { pinyin: "z", word: "朱鹮", emoji: "🐦", py: "zhū huán", desc: "朱鹮粉红如霞，差点消失又被救回来。",
+  { pinyin: "z", word: "朱鹮", img: "assets/animals/china/crested-ibis.jpg", emoji: "🐦", py: "zhū huán", desc: "朱鹮粉红如霞，差点消失又被救回来。",
     wiki: { 分类: "鹮科", 栖息地: "陕西", 食物: "鱼、螺", 体型: "80 厘米", 趣味: "1981 年只剩 7 只，现在有 5000 多只！" } },
-  { pinyin: "y", word: "扬子鳄", emoji: "🐊", py: "yáng zǐ è", desc: "扬子鳄是中国特有，比恐龙还古老。",
+  { pinyin: "y", word: "扬子鳄", img: "assets/animals/china/chinese-alligator.jpg", emoji: "🐊", py: "yáng zǐ è", desc: "扬子鳄是中国特有，比恐龙还古老。",
     wiki: { 分类: "鳄目", 栖息地: "长江流域", 食物: "鱼、螺", 体型: "2 米", 趣味: "扬子鳄会打洞冬眠 6 个月！" } },
-  { pinyin: "l", word: "羚牛", emoji: "🐂", py: "líng niú", desc: "羚牛角弯弯的，住在秦岭大山里。",
+  { pinyin: "l", word: "羚牛", img: "assets/animals/china/takin.jpg", emoji: "🐂", py: "líng niú", desc: "羚牛角弯弯的，住在秦岭大山里。",
     wiki: { 分类: "牛科", 栖息地: "秦岭", 食物: "草", 体型: "2 米", 趣味: "羚牛看起来胖，其实在悬崖上跑得飞快！" } },
-  { pinyin: "z", word: "藏羚羊", emoji: "🐐", py: "zàng líng yáng", desc: "藏羚羊跑得飞快，住青藏高原。",
+  { pinyin: "z", word: "藏羚羊", img: "assets/animals/china/tibetan-antelope.jpg", emoji: "🐐", py: "zàng líng yáng", desc: "藏羚羊跑得飞快，住青藏高原。",
     wiki: { 分类: "牛科", 栖息地: "青藏高原", 食物: "草", 体型: "1.3 米", 趣味: "藏羚羊迁徙几百公里生宝宝！" } },
-  { pinyin: "b", word: "白鳍豚", emoji: "🐬", py: "bái qí tún", desc: "白鳍豚住在长江，被称为水中大熊猫。",
+  { pinyin: "b", word: "白鳍豚", img: "assets/animals/china/baiji.jpg", emoji: "🐬", py: "bái qí tún", desc: "白鳍豚住在长江，被称为水中大熊猫。",
     wiki: { 分类: "淡水豚", 栖息地: "长江", 食物: "鱼", 体型: "2.5 米", 趣味: "白鳍豚眼睛几乎看不见，靠回声定位！" } },
-  { pinyin: "h", word: "红腹锦鸡", emoji: "🐔", py: "hóng fù jǐn jī", desc: "红腹锦鸡七彩羽毛，像小凤凰。",
+  { pinyin: "h", word: "红腹锦鸡", img: "assets/animals/china/golden-pheasant.jpg", emoji: "🐔", py: "hóng fù jǐn jī", desc: "红腹锦鸡七彩羽毛，像小凤凰。",
     wiki: { 分类: "雉科", 栖息地: "中国山林", 食物: "种子、昆虫", 体型: "1 米", 趣味: "红腹锦鸡被认为是凤凰的原型！" } },
-  { pinyin: "m", word: "麋鹿", emoji: "🦌", py: "mí lù", desc: "麋鹿叫四不像，角像鹿又不是鹿。",
+  { pinyin: "m", word: "麋鹿", img: "assets/animals/china/milu.jpg", emoji: "🦌", py: "mí lù", desc: "麋鹿叫四不像，角像鹿又不是鹿。",
     wiki: { 分类: "鹿科", 栖息地: "中国湿地", 食物: "草", 体型: "1.5 米", 趣味: "麋鹿在中国消失又回归，是传奇动物！" } },
-  { pinyin: "y", word: "岩羊", emoji: "🐏", py: "yán yáng", desc: "岩羊能在悬崖上跳来跳去，超厉害。",
+  { pinyin: "y", word: "岩羊", img: "assets/animals/china/blue-sheep.jpg", emoji: "🐏", py: "yán yáng", desc: "岩羊能在悬崖上跳来跳去，超厉害。",
     wiki: { 分类: "牛科", 栖息地: "青藏高原", 食物: "草", 体型: "1.3 米", 趣味: "岩羊能在 60 度的陡坡上稳稳走！" } },
-  { pinyin: "h", word: "华南虎", emoji: "🐅", py: "huá nán hǔ", desc: "华南虎是中国特有的虎，野外很难见到了。",
+  { pinyin: "h", word: "华南虎", img: "assets/animals/china/south-china-tiger.jpg", emoji: "🐅", py: "huá nán hǔ", desc: "华南虎是中国特有的虎，野外很难见到了。",
     wiki: { 分类: "猫科", 栖息地: "华南森林", 食物: "野猪、鹿", 体型: "2.5 米", 趣味: "现在野外可能已经没有华南虎了！" } },
-  { pinyin: "z", word: "藏狐", emoji: "🦊", py: "zàng hú", desc: "藏狐方方的脸，表情总是一脸严肃。",
+  { pinyin: "z", word: "藏狐", img: "assets/animals/china/tibetan-fox.jpg", emoji: "🦊", py: "zàng hú", desc: "藏狐方方的脸，表情总是一脸严肃。",
     wiki: { 分类: "犬科", 栖息地: "青藏高原", 食物: "鼠兔", 体型: "60 厘米", 趣味: "藏狐的方脸成了网络表情包明星！" } },
-  { pinyin: "x", word: "雪豹", emoji: "🐆", py: "xuě bào", desc: "雪豹是雪山之王，毛色灰白带斑点。",
+  { pinyin: "x", word: "雪豹", img: "assets/animals/china/snow-leopard.jpg", emoji: "🐆", py: "xuě bào", desc: "雪豹是雪山之王，毛色灰白带斑点。",
     wiki: { 分类: "猫科", 栖息地: "青藏高原", 食物: "岩羊", 体型: "1.3 米", 趣味: "雪豹尾巴超长，能当围巾保暖！" } },
-  { pinyin: "d", word: "大鲵", emoji: "🦎", py: "dà ní", desc: "大鲵叫娃娃鱼，叫声像小婴儿哭。",
+  { pinyin: "d", word: "大鲵", img: "assets/animals/china/giant-salamander.jpg", emoji: "🦎", py: "dà ní", desc: "大鲵叫娃娃鱼，叫声像小婴儿哭。",
     wiki: { 分类: "两栖类", 栖息地: "中国山溪", 食物: "鱼、虫", 体型: "1 米", 趣味: "大鲵是从恐龙时代活下来的活化石！" } },
 ];
 
@@ -1172,6 +1172,17 @@ function goBack() {
 }
 navBack.addEventListener("click", goBack);
 
+/* ---------- 动物图片渲染辅助 ----------
+ * 如果 item 有 img 字段，用卡通画图片替代 emoji
+ * 没有图片的项（如拼音主题）仍用 emoji
+ */
+function animalImgHtml(item, emojiClass, imgClass) {
+  if (item.img) {
+    return `<img class="${imgClass}" src="${item.img}" alt="${item.word}" loading="lazy" />`;
+  }
+  return `<span class="${emojiClass}">${item.emoji}</span>`;
+}
+
 /* ---------- 渲染列表页 ---------- */
 function renderList(cat) {
   currentCat = cat;
@@ -1209,7 +1220,7 @@ function renderList(cat) {
     tile.className = "pinyin-tile";
     tile.innerHTML = `
       <span class="tile-pinyin">${item.pinyin}</span>
-      <span class="tile-emoji">${item.emoji}</span>
+      ${animalImgHtml(item, "tile-emoji", "tile-animal-img")}
       <span class="tile-word">${item.word}</span>
     `;
     tile.addEventListener("click", () => {
@@ -1280,7 +1291,7 @@ function renderDetail(cat, idx) {
   document.getElementById("detailCard").innerHTML = `
     <span class="dc-badge">${meta.title} · 第 ${idx + 1} / ${meta.data.length} 个</span>
     <div class="dc-pinyin">${item.pinyin}</div>
-    <div class="dc-emoji">${item.emoji}</div>
+    <div class="dc-emoji-wrap">${animalImgHtml(item, "dc-emoji", "dc-animal-img")}</div>
     <div class="dc-word">${item.word} <span class="py">(${item.py})</span></div>
     <p class="dc-desc">${item.desc}</p>
     <div class="dc-actions">
